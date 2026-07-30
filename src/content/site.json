@@ -1,0 +1,399 @@
+{
+  "name": "Pratik Patil",
+  "role": "Lead AI Engineer · Retrieval & Agent Orchestration",
+  "location": "Pune, India",
+  "timezone": "Asia/Kolkata",
+  "email": "patilgpratik@gmail.com",
+  "avatar": "/pratik.png",
+  "url": "https://pratikpatil24.github.io",
+  "hero": {
+    "lines": [
+      {
+        "text": "I build the platform layer",
+        "accent": false
+      },
+      {
+        "text": "under AI products.",
+        "accent": true
+      }
+    ],
+    "blurb": "Lead AI Engineer at HighLevel. I build the two layers every AI product needs and nobody sees: agent orchestration where behaviour ships as reviewed configuration instead of code, and knowledge base retrieval that answers in under a second across 95M documents.",
+    "ctas": [
+      {
+        "label": "Read the case studies",
+        "href": "#work",
+        "external": false
+      },
+      {
+        "label": "Get in touch",
+        "href": "mailto:patilgpratik@gmail.com",
+        "external": true
+      }
+    ]
+  },
+  "availability": {
+    "available": true,
+    "label": "Open to interesting problems",
+    "current": "Retrieval quality instrumentation and agent tool design"
+  },
+  "headlineMetrics": [
+    {
+      "label": "KB retrieval calls",
+      "value": "1M",
+      "unit": "/day",
+      "note": "Every conversational and voice bot reads from it"
+    },
+    {
+      "label": "Retrieval latency",
+      "value": "0.5s",
+      "unit": "p95",
+      "delta": {
+        "from": "10s",
+        "to": "0.5s"
+      },
+      "note": "After moving the index off MongoDB"
+    },
+    {
+      "label": "Documents indexed",
+      "value": "95M",
+      "accent": true,
+      "note": "Chunked from FAQs, websites, tables and files — isolated per tenant"
+    },
+    {
+      "label": "Agent behaviour change",
+      "value": "minutes",
+      "delta": {
+        "from": "days",
+        "to": "minutes"
+      },
+      "note": "Config with an approver, instead of a release"
+    },
+    {
+      "label": "Assistant users",
+      "value": "1.5 lakh+",
+      "note": "150,000+ across WhatsApp, SDK and Zendesk"
+    },
+    {
+      "label": "Infra cost removed",
+      "value": "$130k",
+      "unit": "/yr",
+      "note": "From one migration, against the previous run rate"
+    }
+  ],
+  "principles": [
+    {
+      "title": "Latency is a product decision",
+      "body": "A bot that thinks for ten seconds is a bot nobody uses twice. Most of the work is the unglamorous half of that sentence: index shape, queue limits, and the instrumentation that proves the p95 has not drifted."
+    },
+    {
+      "title": "Agents need contracts, not vibes",
+      "body": "Prompts, models and tools belong behind an API, versioned and reviewable. When behaviour is configuration, changing it is a decision someone signs off on — not a diff nobody reads."
+    },
+    {
+      "title": "Measure before you change it",
+      "body": "The hardest question in any rewrite is whether the new thing is actually better, and you cannot answer it afterwards. The migrations I have been glad about were signed off on numbers that already existed."
+    },
+    {
+      "title": "Disagreement is cheapest in a document",
+      "body": "I write the design doc and run the review because that is where expensive arguments belong. An objection raised in a document costs an hour. The same objection found in production costs a quarter."
+    }
+  ],
+  "experience": [
+    {
+      "company": "HighLevel",
+      "href": "https://www.gohighlevel.com",
+      "location": "Remote — Texas, USA",
+      "focus": "primary",
+      "roles": [
+        {
+          "title": "Lead Engineer",
+          "start": "2026-06",
+          "end": null
+        },
+        {
+          "title": "Software Development Engineer 3",
+          "start": "2025-04",
+          "end": "2026-06"
+        }
+      ],
+      "summary": "Own the AI Knowledge Base service end to end — multi-source ingest and the retrieval layer every conversational and voice bot on the platform reads from.",
+      "highlights": [
+        "Built the Knowledge Base as a service — FAQs, websites, tables and files, seven ingest modes, normalised into one retrieval model.",
+        "Sized a single knowledge base to 7,000 URLs, 50,000 table rows and ~40 files per tenant.",
+        "Architected the retrieval path: 1M calls a day over 95M documents, at sub-second p95.",
+        "Led a 54M-document migration from MongoDB to OpenSearch — 10s to 0.5s p95, and ~$130k/yr off the infra bill.",
+        "Designed a fair-share crawl scheduler: a 2,000-URL peak budget per mode, with a 50-slot floor and a 40% ceiling per tenant.",
+        "Streamed 200 MB CSVs through signed URLs into DuckDB and Parquet, so table processing never holds the file in memory.",
+        "Standardised logging across the service and tuned horizontal pod autoscaling to cut resource use at the same throughput.",
+        "Own the full cycle — product study, design, build, ship, maintain — and guide an SDE 2 on the pod."
+      ],
+      "stack": [
+        "TypeScript",
+        "Node.js",
+        "OpenSearch",
+        "MongoDB",
+        "Playwright",
+        "DuckDB",
+        "Kubernetes",
+        "Redis",
+        "GCP",
+        "LangChain"
+      ]
+    },
+    {
+      "company": "Turtlemint",
+      "href": "https://www.turtlemint.com",
+      "location": "Pune, India — On-site",
+      "focus": "primary",
+      "roles": [
+        {
+          "title": "Senior Software Engineer",
+          "start": "2022-10",
+          "end": "2025-04"
+        },
+        {
+          "title": "Software Engineer",
+          "start": "2022-04",
+          "end": "2022-09"
+        }
+      ],
+      "summary": "Architected the agentic AI platform behind insurance sales and operations, tech-led the pod that built on it, and hired the AI team.",
+      "highlights": [
+        "Architected a configurable agentic AI platform — prompts, models, tools and profiles served over API and queue, not compiled in.",
+        "Designed its seven-tool layer: RAG, API, database, ClickHouse, Python, events and transfer-to-human, each granted per profile.",
+        "Cut agent behaviour changes from a release cycle to minutes, while keeping every change reviewable.",
+        "Ran one engine for sales and operations without a fork — separate profiles, guardrails and approval trails.",
+        "Shipped the assistant to 1.5 lakh+ users across WhatsApp, an embeddable SDK and Zendesk.",
+        "Engineered reconciliation over 2M records per run, and a multi-tenant pipeline extracting 2,000+ policies a day.",
+        "Hired the AI team end to end — JDs, system-design and coding rounds — and ran the pod's design reviews."
+      ],
+      "stack": [
+        "Node.js",
+        "Django",
+        "React",
+        "PostgreSQL",
+        "LangChain",
+        "Azure OpenAI",
+        "Kafka"
+      ]
+    },
+    {
+      "company": "CakeSoft Technologies",
+      "location": "Pune, India",
+      "focus": "primary",
+      "roles": [
+        {
+          "title": "Software Development Engineer",
+          "start": "2020-07",
+          "end": "2022-04"
+        }
+      ],
+      "summary": "Led development on four consumer financial products handling real money on public chains — as the primary engineer across contracts, backend and integration.",
+      "highlights": [
+        "Led development of an NFT marketplace on ERC-721 and ERC-1155 — fixed-price sales, auctions, and the settlement and refund paths underneath them.",
+        "Built a customised decentralised exchange with multi-entity fee distribution handled inside the swap rather than bolted on after.",
+        "Designed a mass-payment module that turns a CSV upload into bulk transactions, cutting both manual effort and gas cost.",
+        "Built a games platform with transparent pot distribution and automated settlement.",
+        "Owned each product end to end, in an environment where a bug is permanent, public and priced in someone else's money."
+      ],
+      "stack": ["Solidity", "Ethereum", "BSC", "Polygon", "Web3.js", "Node.js"]
+    },
+    {
+      "company": "Script Lanes",
+      "location": "Pune, India",
+      "focus": "earlier",
+      "roles": [
+        {
+          "title": "Full Stack & Machine Learning Intern",
+          "start": "2020-05",
+          "end": "2020-07"
+        }
+      ],
+      "summary": "First production code — financial data processing and analytics APIs.",
+      "highlights": [
+        "Built bank statement analysis APIs for financial data processing.",
+        "Built user event tracking APIs for analytics and monitoring."
+      ],
+      "stack": ["Python", "REST APIs"]
+    }
+  ],
+  "skills": [
+    {
+      "label": "Agent orchestration",
+      "emphasis": true,
+      "items": [
+        "LangGraph",
+        "LangChain",
+        "Tool design",
+        "Agent profiles",
+        "Guardrails",
+        "LLM evals",
+        "Prompt versioning",
+        "Event-driven agents",
+        "OpenAI",
+        "Gemini",
+        "Azure OpenAI"
+      ]
+    },
+    {
+      "label": "Retrieval & knowledge bases",
+      "emphasis": true,
+      "items": [
+        "RAG",
+        "Hybrid search",
+        "Vector search",
+        "Embeddings",
+        "Chunking",
+        "Reranking",
+        "OpenSearch",
+        "Retrieval-quality instrumentation",
+        "Ingest pipelines"
+      ]
+    },
+    {
+      "label": "Systems at scale",
+      "emphasis": true,
+      "items": [
+        "High-throughput services",
+        "Back-pressure",
+        "Multi-tenancy",
+        "Caching",
+        "Observability",
+        "API design",
+        "Zero-downtime migration"
+      ]
+    },
+    {
+      "label": "Languages",
+      "emphasis": false,
+      "items": ["TypeScript", "Python", "JavaScript", "Solidity"]
+    },
+    {
+      "label": "Backend & web",
+      "emphasis": false,
+      "items": ["Node.js", "NestJS", "Django", "FastAPI", "React", "Vue", "REST"]
+    },
+    {
+      "label": "Data & search",
+      "emphasis": false,
+      "items": [
+        "OpenSearch",
+        "PostgreSQL",
+        "MongoDB",
+        "ClickHouse",
+        "Redis",
+        "Kafka",
+        "RabbitMQ",
+        "DuckDB"
+      ]
+    },
+    {
+      "label": "Cloud & platform",
+      "emphasis": false,
+      "items": [
+        "GCP",
+        "Azure",
+        "Kubernetes",
+        "Docker",
+        "Jenkins",
+        "CI/CD",
+        "Microservices"
+      ]
+    },
+    {
+      "label": "Leading",
+      "emphasis": false,
+      "items": [
+        "Tech-leading 3–4 engineer pods",
+        "Design docs",
+        "Design reviews",
+        "Hiring loops",
+        "Mentoring",
+        "Cross-functional delivery"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "school": "Pune Institute of Computer Technology",
+      "credential": "B.E. Computer Engineering",
+      "period": "2016 — 2020",
+      "note": "CGPA 9.19"
+    }
+  ],
+  "awards": [
+    {
+      "title": "Winner, Smart India Hackathon 2020",
+      "issuer": "Government of India",
+      "year": "2020",
+      "note": "First prize on the Bajaj Finserv problem statement, from 130+ national submissions."
+    },
+    {
+      "title": "Best Innovation Award, Smart India Hackathon 2018",
+      "issuer": "Government of India",
+      "year": "2018"
+    },
+    {
+      "title": "Chairman, PICT ACM Student Chapter",
+      "issuer": "ACM",
+      "year": "2018 — 2020",
+      "note": "Recognised Best ACM Student Chapter in India, 2018."
+    }
+  ],
+  "socials": [
+    {
+      "label": "GitHub",
+      "href": "https://github.com/PratikPatil24",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/pratikpatil24/",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Email",
+      "href": "mailto:patilgpratik@gmail.com",
+      "icon": "mail"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Work",
+      "href": "#work",
+      "external": false
+    },
+    {
+      "label": "Approach",
+      "href": "#approach",
+      "external": false
+    },
+    {
+      "label": "Experience",
+      "href": "#experience",
+      "external": false
+    },
+    {
+      "label": "Contact",
+      "href": "#contact",
+      "external": false
+    }
+  ],
+  "seo": {
+    "description": "Lead AI Engineer in Pune. I build the platform layer under AI products — agent orchestration where behaviour ships as config, and KB retrieval at 1M calls a day over 95M documents.",
+    "keywords": [
+      "AI platform engineer",
+      "agent orchestration",
+      "agentic AI platform",
+      "knowledge base retrieval",
+      "RAG",
+      "LangGraph",
+      "LangChain",
+      "LLM evals",
+      "vector search",
+      "OpenSearch",
+      "distributed systems",
+      "Pune"
+    ]
+  }
+}
