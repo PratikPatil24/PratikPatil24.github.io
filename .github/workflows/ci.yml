@@ -1,0 +1,49 @@
+name: CI
+
+# Runs on pull requests and on any push that is not to main — main is covered
+# by the deploy workflow, which runs the same checks before publishing.
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      # Run each check separately so a failure names itself in the Actions UI
+      # rather than hiding inside a single "check" step.
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint and format
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      - name: Verify the export produced what we expect
+        # Cheap smoke test. Catches a build that "succeeds" but emits nothing
+        # useful — a missing OG image is invisible until someone shares a link.
+        run: |
+          set -e
+          test -f out/index.html            || { echo "::error::no out/index.html"; exit 1; }
+          test -f out/opengraph-image.png   || { echo "::error::no OG image — did postbuild run?"; exit 1; }
+          test -f out/sitemap.xml           || { echo "::error::no sitemap"; exit 1; }
+          test -f out/robots.txt            || { echo "::error::no robots.txt"; exit 1; }
+          test -d out/work                  || { echo "::error::no case study pages"; exit 1; }
+          echo "Export looks right: $(find out -name 'index.html' | wc -l | tr -d ' ') pages."
