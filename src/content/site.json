@@ -33,7 +33,7 @@
   },
   "availability": {
     "available": true,
-    "label": "Open to Lead / Staff AI platform roles",
+    "label": "Open to Lead / Staff AI platform roles and advisory work",
     "current": "Retrieval quality instrumentation and agent tool design"
   },
   "headlineMetrics": [
@@ -90,12 +90,12 @@
       "body": "Prompts, models and tools belong behind an API, versioned and reviewable. When behaviour is configuration, changing it is a decision someone signs off on — not a diff nobody reads."
     },
     {
-      "title": "Own the whole surface",
-      "body": "Product study, design doc, build, tests, rollout, and the maintenance after. Owning the middle is easy. Reliability comes from owning the ends."
+      "title": "Measure before you change it",
+      "body": "The hardest question in any rewrite is whether the new thing is actually better, and you cannot answer it afterwards. The migrations I have been glad about were signed off on numbers that already existed."
     },
     {
-      "title": "Scale is a migration problem",
-      "body": "Almost nothing gets fast by being rewritten. It gets fast by moving the data to a store built for how you actually read it, while production keeps serving."
+      "title": "Disagreement is cheapest in a document",
+      "body": "I write the design doc and run the review because that is where expensive arguments belong. An objection raised in a document costs an hour. The same objection found in production costs a quarter."
     }
   ],
   "experience": [

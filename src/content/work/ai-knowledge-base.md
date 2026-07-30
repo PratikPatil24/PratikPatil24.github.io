@@ -114,9 +114,9 @@ The workload is search: filtered, ranked, hybrid lexical and vector lookup. It
 was being served by a document database — excellent at being a document
 database, mediocre at being a search engine.
 
-- **Migrated 54M+ documents** from MongoDB to OpenSearch.
-- **Backfilled against live traffic**, dual-writing through the cutover.
-- **Switched the read path per tenant**, so any blast radius was one account
+- **Migrated 54M+ documents** from MongoDB to OpenSearch, with the service
+  still serving customer conversations throughout.
+- **Cut over per tenant**, so the blast radius of any problem was one account
   rather than the platform.
 - **~10s p85 → sub-second p95**, and **~$130k/yr** off the run rate.
 
