@@ -1,9 +1,9 @@
 ---
-title: "Retrieval that answers in under a second, 15 million times a day"
-summary: "The AI Knowledge Base behind HighLevel's conversational and voice bots — ingest, index and retrieval across 60M+ datapoints, rebuilt from a 10-second p85 to a sub-second p95."
+title: "Retrieval that answers in under a second, a million times a day"
+summary: "The AI Knowledge Base behind HighLevel's conversational and voice bots — ingest, index and retrieval across 95M documents, rebuilt from a 10-second p85 to a sub-second p95."
 org: "HighLevel"
 period: "2025 — now"
-order: 1
+order: 2
 featured: true
 tags:
   - Retrieval
@@ -12,18 +12,19 @@ tags:
   - LangChain
   - TypeScript
 metrics:
-  - label: "Daily API calls"
-    value: "15M+"
+  - label: "Retrieval calls"
+    value: "1M"
+    unit: "/day"
   - label: "Retrieval latency"
     value: "0.5s"
     unit: "p95"
     delta: { from: "10s", to: "0.5s" }
-  - label: "Datapoints indexed"
-    value: "60M+"
+  - label: "Documents indexed"
+    value: "95M"
   - label: "Infra cost removed"
     value: "$130k"
     unit: "/yr"
-seoDescription: "How I rebuilt HighLevel's AI Knowledge Base retrieval layer — 54M document migration from MongoDB to OpenSearch, 10s to 0.5s, $130k/yr saved."
+seoDescription: "How I rebuilt HighLevel's AI Knowledge Base retrieval layer — 54M document migration from MongoDB to OpenSearch, 10s to 0.5s p95, $130k/yr saved."
 ---
 
 ## The problem
@@ -33,7 +34,7 @@ Knowledge Base. When a customer asks a bot a question, the bot's answer is only
 as good as what that service hands back, and only as usable as how fast it
 hands it back.
 
-Both parts were under strain. The corpus had grown past 60 million datapoints
+Both parts were under strain. The corpus had grown past **95 million documents**
 across tenants, and the retrieval path was still reading from the same
 general-purpose document store the product had launched on. At p85, a retrieval
 took around ten seconds.
@@ -128,10 +129,10 @@ off.
 | | Before | After |
 | --- | --- | --- |
 | Retrieval latency | ~10s p85 | **&lt;1s p95** |
-| Documents indexed | — | **54M+ migrated, 60M+ total** |
+| Documents indexed | — | **54M+ migrated, 95M total** |
 | Crawl throughput | best effort | **200k+ req/day**, scheduled |
 | Infra run rate | baseline | **~$130k/yr lower** |
-| Daily API calls served | — | **15M+** |
+| Retrieval calls served | — | **1M/day** |
 
 Beyond the numbers: voice bots became viable on top of the Knowledge Base,
 which they had not been at ten seconds.

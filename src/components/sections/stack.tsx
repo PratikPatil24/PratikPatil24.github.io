@@ -25,7 +25,7 @@ export function Stack() {
       title="What I work with"
       intro={<p>Grouped by the problem, not by the tooling category.</p>}
     >
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {emphasised.map((group, index) => (
           <Reveal key={group.label} delay={index * 0.06}>
             <Panel label={group.label} className="h-full">

@@ -28,9 +28,10 @@ export function Work({
       title="Selected work"
       intro={
         <p>
-          Three systems, written up properly: what the problem was, what constrained it,
-          what I built, and what I would do differently. Numbers are measured, not
-          estimated.
+          The two halves of an AI platform — orchestration and retrieval — and the
+          pipelines underneath them. Each written up properly: the problem, the
+          constraints, what I built, and what I would do differently. Numbers are
+          measured, not estimated.
         </p>
       }
     >

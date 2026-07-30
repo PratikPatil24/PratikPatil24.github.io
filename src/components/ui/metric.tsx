@@ -31,7 +31,11 @@ export function MetricValue({
       <span
         data-metric
         className={cn(
-          "font-display font-semibold leading-none tracking-[-0.04em]",
+          // Slightly *positive* tracking, unlike the headings, which are
+          // tightened. Space Grotesk's "1" has a wide flag and a tight right
+          // sidebearing, so a value like "1M" visually collides at display
+          // sizes with normal or negative spacing. Verified at 0.03em.
+          "font-display font-semibold leading-none tracking-[0.03em]",
           size === "lg" && "text-[clamp(2.25rem,4vw,3rem)]",
           size === "md" && "text-[clamp(1.75rem,3vw,2.25rem)]",
           size === "sm" && "text-2xl",

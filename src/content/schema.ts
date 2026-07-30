@@ -102,7 +102,7 @@ export type Experience = z.infer<typeof experienceSchema>;
 export const skillGroupSchema = z.object({
   label: z.string().min(1),
   items: z.array(z.string().min(1)).min(1),
-  /** Pulls the group to the top and tints it. Use on at most two groups. */
+  /** Pulls the group to the top and tints it. Use on at most three groups. */
   emphasis: z.boolean().default(false),
 });
 export type SkillGroup = z.infer<typeof skillGroupSchema>;

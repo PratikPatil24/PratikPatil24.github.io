@@ -20,7 +20,7 @@ const config = {
      IDENTITY
      ====================================================================== */
   name: "Pratik Patil",
-  role: "Lead AI Engineer",
+  role: "Lead AI Engineer · Retrieval & Agent Orchestration",
   location: "Pune, India",
   timezone: "Asia/Kolkata",
   email: "patilgpratik@gmail.com",
@@ -35,11 +35,11 @@ const config = {
      ====================================================================== */
   hero: {
     lines: [
-      { text: "I build AI platforms", accent: false },
-      { text: "that hold under load.", accent: true },
+      { text: "I build the platform layer", accent: false },
+      { text: "under AI products.", accent: true },
     ],
     blurb:
-      "Lead AI Engineer at HighLevel, where I own the Knowledge Base service behind conversational and voice bots — 15M+ API calls a day across 60M+ datapoints, answered in under a second. Six years turning LLM prototypes into systems that stay up.",
+      "Lead AI Engineer at HighLevel. I build the two layers every AI product needs and nobody sees: knowledge-base retrieval that answers in under a second across 95M documents, and agent orchestration where prompts, models and tools ship as reviewed configuration instead of code. Six years of it, in production, in regulated domains.",
     ctas: [
       { label: "Read the case studies", href: "#work", external: false },
       { label: "Get in touch", href: "mailto:patilgpratik@gmail.com", external: true },
@@ -48,8 +48,8 @@ const config = {
 
   availability: {
     available: true,
-    label: "Open to Lead / Staff AI engineering roles",
-    current: "Retrieval quality + crawler throughput on the AI Knowledge Base",
+    label: "Open to Lead / Staff AI platform roles",
+    current: "Retrieval quality instrumentation and agent tool design",
   },
 
   /* ======================================================================
@@ -59,9 +59,10 @@ const config = {
      ====================================================================== */
   headlineMetrics: [
     {
-      label: "Daily API calls",
-      value: "15M+",
-      note: "AI Knowledge Base, serving conversational and voice bots",
+      label: "KB retrieval calls",
+      value: "1M",
+      unit: "/day",
+      note: "Every conversational and voice bot on the platform reads from it",
     },
     {
       label: "Retrieval latency",
@@ -71,26 +72,27 @@ const config = {
       note: "After moving the index off MongoDB",
     },
     {
-      label: "Datapoints indexed",
-      value: "60M+",
-      note: "Multi-tenant, isolated per account",
+      label: "Documents indexed",
+      value: "95M",
+      note: "Multi-tenant knowledge base, isolated per account",
+    },
+    {
+      // The orchestration headline. A number that encodes an architectural
+      // decision reads harder than any adjective for the same idea.
+      label: "Behaviour changes",
+      value: "0 deploys",
+      note: "Agent prompts, models and tools ship as reviewed configuration",
+    },
+    {
+      label: "Assistant users",
+      value: "200k+",
+      note: "On the agent platform I architected — WhatsApp, SDK and Zendesk",
     },
     {
       label: "Infra cost removed",
       value: "$130k",
       unit: "/yr",
       note: "One migration, measured against the previous run rate",
-    },
-    {
-      label: "Crawl throughput",
-      value: "200k+",
-      unit: "req/day",
-      note: "Slot-scheduled per account, with back-pressure",
-    },
-    {
-      label: "Documents migrated",
-      value: "54M+",
-      note: "MongoDB to OpenSearch, live traffic throughout",
     },
   ],
 
@@ -135,7 +137,7 @@ const config = {
       summary:
         "Own the AI Knowledge Base end to end — the retrieval layer every conversational and voice bot on the platform reads from.",
       highlights: [
-        "Architected high-throughput ingest and retrieval pipelines serving 15M+ daily API calls over 60M+ datapoints at sub-second p95.",
+        "Architected high-throughput ingest and retrieval pipelines serving 1M knowledge base retrieval calls a day over 95M documents at sub-second p95.",
         "Led the migration of 54M+ MongoDB documents to OpenSearch — retrieval latency fell from 10s to 0.5s p95 and infra cost by roughly $130k a year.",
         "Designed slot-based, account-level scheduling for a Playwright crawler to reach 200k+ requests/day across tenants, with isolation and back-pressure for static and dynamic sites.",
         "Built memory-efficient CSV querying and transformation over 250 MB, 100k-row tables using DuckDB and GCS streaming.",
@@ -165,15 +167,15 @@ const config = {
         { title: "Software Engineer", start: "2022-04", end: "2022-09" },
       ],
       summary:
-        "Tech-led a 3–4 engineer pod building the AI platform behind insurance sales and operations, and hired the AI team end to end.",
+        "Architected the configurable agentic AI platform behind insurance sales and operations — then tech-led the 3–4 engineer pod that built on it, and hired the team end to end.",
       highlights: [
-        "Architected a configurable agentic AI service — prompts, models, tools and profiles driven by APIs and message queues instead of code changes.",
-        "Designed the tool layer underneath it: RAG, API, database and event tools covering retrieval, automation and event-driven workflows.",
-        "Led an AI insurance assistant on LangChain and Azure OpenAI, grounded in documents, databases and internal APIs.",
-        "Shipped a multi-channel chat platform across WhatsApp, SDK and Zendesk serving 200k+ users.",
-        "Engineered a reconciliation system processing up to 2M records against flexible data schemas.",
-        "Built a multi-tenant extraction pipeline handling 2,000+ insurance policies a day.",
-        "Hired the AI team end to end — job descriptions, system-design and coding rounds — and ran the pod's design reviews.",
+        "Architected a configurable agentic AI service: prompts, LLM models, tools and profiles supplied through APIs and message queues, so agent behaviour became reviewable configuration rather than a code change.",
+        "Designed the tool layer underneath it — RAG, API, database and event tools, granted per profile — which let an agent retrieve, act, and publish into the existing event-driven architecture instead of just talking.",
+        "Ran one engine for two very different consumers, sales and operations, without a fork: each got its own profile, its own guardrails and its own approval trail.",
+        "Led the AI insurance assistant built on it, on LangChain and Azure OpenAI, grounded in documents, databases and internal APIs.",
+        "Shipped that assistant across a multi-channel chat platform — WhatsApp, an embeddable SDK and Zendesk — serving 200k+ users.",
+        "Engineered a reconciliation system processing up to 2M records against flexible data schemas, and a multi-tenant extraction pipeline handling 2,000+ policies a day.",
+        "Hired the AI team end to end — job descriptions, system-design and coding rounds — authored the design docs and ran the pod's design reviews.",
       ],
       stack: [
         "Node.js",
@@ -229,28 +231,42 @@ const config = {
      ====================================================================== */
   skills: [
     {
-      label: "AI & LLM systems",
+      label: "Agent orchestration",
       emphasis: true,
       items: [
-        "LangChain",
         "LangGraph",
-        "RAG",
-        "Vector search",
-        "Embeddings",
-        "Agent orchestration",
+        "LangChain",
+        "Tool design",
+        "Agent profiles",
+        "Guardrails",
         "LLM evals",
-        "Prompt engineering",
+        "Prompt versioning",
+        "Event-driven agents",
         "OpenAI",
         "Gemini",
         "Azure OpenAI",
       ],
     },
     {
+      label: "Retrieval & knowledge bases",
+      emphasis: true,
+      items: [
+        "RAG",
+        "Hybrid search",
+        "Vector search",
+        "Embeddings",
+        "Chunking",
+        "Reranking",
+        "OpenSearch",
+        "Retrieval-quality instrumentation",
+        "Ingest pipelines",
+      ],
+    },
+    {
       label: "Systems at scale",
       emphasis: true,
       items: [
-        "High-throughput retrieval",
-        "Event-driven services",
+        "High-throughput services",
         "Back-pressure",
         "Multi-tenancy",
         "Caching",
@@ -360,17 +376,19 @@ const config = {
 
   seo: {
     description:
-      "Pratik Patil is a Lead AI Engineer in Pune building production LLM platforms — retrieval, agent orchestration and the distributed systems underneath. 15M+ API calls a day at sub-second p95.",
+      "Lead AI Engineer in Pune. I build the platform layer under AI products — agent orchestration where behaviour ships as config, and KB retrieval at 1M calls a day over 95M documents.",
     keywords: [
-      "AI engineer",
-      "LLM platforms",
-      "RAG",
-      "LangChain",
-      "LangGraph",
+      "AI platform engineer",
       "agent orchestration",
-      "distributed systems",
+      "agentic AI platform",
+      "knowledge base retrieval",
+      "RAG",
+      "LangGraph",
+      "LangChain",
+      "LLM evals",
+      "vector search",
       "OpenSearch",
-      "TypeScript",
+      "distributed systems",
       "Pune",
     ],
   },
