@@ -118,13 +118,13 @@
       ],
       "summary": "Own the AI Knowledge Base service end to end — multi-source ingest and the retrieval layer every conversational and voice bot on the platform reads from.",
       "highlights": [
-        "Built the Knowledge Base as a service: FAQs, websites, tables and files ingested into one retrieval model.",
-        "Shipped four source types with seven ingest modes — website crawls in exact, path and domain mode, CSV and Google Sheets, Markdown, PDF and Docs.",
-        "Sized a single knowledge base to 7,000 URLs, 50,000 table rows and ~40 files, per tenant.",
+        "Built the Knowledge Base as a service — FAQs, websites, tables and files, seven ingest modes, normalised into one retrieval model.",
+        "Sized a single knowledge base to 7,000 URLs, 50,000 table rows and ~40 files per tenant.",
         "Architected the retrieval path: 1M calls a day over 95M documents, at sub-second p95.",
         "Led a 54M-document migration from MongoDB to OpenSearch — 10s to 0.5s p95, and ~$130k/yr off the infra bill.",
-        "Designed per-account slot scheduling for a Playwright crawler: 200k+ requests a day, without one tenant starving another.",
-        "Moved 50k-row table queries to DuckDB over GCS streaming, so memory scales with the query rather than the file.",
+        "Designed a fair-share crawl scheduler: a 2,000-URL peak budget per mode, with a 50-slot floor and a 40% ceiling per tenant.",
+        "Streamed 200 MB CSVs through signed URLs into DuckDB and Parquet, so table processing never holds the file in memory.",
+        "Standardised logging across the service and tuned horizontal pod autoscaling to cut resource use at the same throughput.",
         "Own the full cycle — product study, design, build, ship, maintain — and guide an SDE 2 on the pod."
       ],
       "stack": [

@@ -29,130 +29,131 @@ seoDescription: "Building HighLevel's AI Knowledge Base service — multi-source
 
 ## The problem
 
-Every conversational and voice bot on HighLevel reads from one service: the AI
-Knowledge Base. It is the thing that decides whether a bot can answer at all.
+Every conversational and voice bot on HighLevel reads from one service. It is
+two products in one:
 
-That makes it two products in one trench coat, and both were under strain.
+- **Ingest** must accept whatever a customer already has — a help centre, a
+  website, a pricing sheet, a folder of PDFs. Nobody arrives with a clean corpus.
+- **Retrieval** must be fast enough to use. At 95M documents, served from the
+  general-purpose document store the product launched on, p85 was **~10 seconds**.
 
-**The ingest half** has to accept whatever a customer already has. Nobody
-arrives with a clean corpus — they have a help centre, a website, a pricing
-spreadsheet, and a folder of PDFs. If the service cannot take those in the shape
-they exist, the bot has nothing to say.
-
-**The retrieval half** has to answer fast enough to be usable. The corpus had
-grown past **95 million documents** across tenants and the retrieval path was
-still reading from the general-purpose document store the product launched on.
-At p85, a retrieval took around ten seconds.
-
-Ten seconds is fatal for text. For **voice** it is not a latency problem, it is
-a product that does not exist — the caller has hung up long before the model has
-anything to say.
+Ten seconds is bad for text. For **voice it is not a latency problem, it is a
+product that does not exist** — the caller hung up nine seconds ago.
 
 ## The constraints
 
-- **Take the customer's data as it is.** Not a format we invented. Whatever they
-  already maintain.
-- **Multi-tenant, with real isolation.** One noisy account must not degrade
-  retrieval — or ingest — for anyone else, in latency or in cost.
-- **No maintenance window.** The service sits in the live path of customer
-  conversations. Whatever changed, production kept serving.
-- **Cost had to go down, not up.** Faster is easy if you may over-provision.
-  This had to be faster *and* cheaper.
-- **Ingest never stops.** Crawls, uploads and edits land continuously, so there
-  is no quiet moment when anything is naturally in sync.
+- **Take the data as it is.** Their formats, not one we invented.
+- **Multi-tenant isolation.** One noisy account must not degrade ingest *or*
+  retrieval for anyone else — in latency or in cost.
+- **No maintenance window.** It sits in the live path of customer conversations.
+- **Cheaper, not just faster.** Faster is easy if you may over-provision.
+- **Ingest never stops.** Crawls, uploads and edits land continuously.
 
 ## What I built
 
-### The source surface
+### 1 · The source surface
 
-A knowledge base is not a pile of text. It is whatever a customer can point at,
-and each source type has its own parsing, chunking, refresh and failure
-behaviour:
-
-| Source | Modes | Ceiling per knowledge base |
+| Source | Modes | Ceiling per KB |
 | --- | --- | --- |
 | **FAQs** | Authored question/answer pairs | — |
-| **Websites** | **Exact** (one URL) · **Path** (a URL subtree) · **Domain** (everything under a host) | **7,000 URLs** |
+| **Websites** | **Exact** (one URL) · **Path** (a subtree) · **Domain** (whole host) | **7,000 URLs** |
 | **Tables** | CSV upload · Google Sheets | **50,000 rows** |
 | **Files** | Markdown · PDF · Word/Docs | **~40 files** |
 
-The three website modes matter more than they look. *Exact* is a single page.
-*Path* is "everything under `/docs`". *Domain* is "the whole site, and keep it
-current". They are the same feature to a user and three very different problems
-to schedule — the first is one fetch, the last is a crawl budget that has to be
-re-spent every refresh cycle without ever becoming a denial-of-service tool
-pointed at your own tenant.
+- **Seven ingest modes, four source types.** Each has its own parsing, chunking,
+  refresh and failure behaviour.
+- **The three website modes are one feature to a user, three problems to
+  schedule.** *Exact* is a single fetch. *Domain* is a crawl budget re-spent
+  every refresh cycle.
+- **Normalise early.** Everything is parsed, chunked and embedded into one
+  retrieval model — so ranking, filtering and the bots never need to know
+  whether an answer came from a PDF or row 4,812 of a spreadsheet.
 
-The design decision underneath all of it: **normalise early**. Every source
-type is parsed, chunked and embedded into one retrieval model, so nothing
-downstream — ranking, filtering, the bots themselves — needs to know whether an
-answer came from a PDF or row 4,812 of a spreadsheet.
+### 2 · Websites — a crawl scheduler with a floor and a ceiling
 
-### Websites: a crawler that schedules itself
+Crawl a whole domain naively across tenants and you have built a
+denial-of-service tool aimed at your own platform. So the scheduler is a
+**fair-share allocator**, not a queue:
 
-Customers do not have small websites, and *domain* mode means we crawl all of
-one. I designed **slot-based, account-level scheduling** for a Playwright
-crawler: each account holds a bounded number of concurrent slots, work is
-admitted only when a slot frees, and back-pressure propagates to the queue
-rather than to memory.
+- **2,000 URL peak budget**, per mode.
+- **Floor — 50 slots per tenant.** A small account is never starved by a large
+  one, and always makes visible progress.
+- **Ceiling — 40% of the budget per tenant.** Nobody takes the crawler hostage,
+  however many URLs they have queued.
+- **Back-pressure to the queue, not to memory.** Work is admitted only as slots
+  free.
+- **Static and dynamic pages take separate paths.** Rendering a SPA costs an
+  order of magnitude more than fetching HTML; they should not share a budget.
 
-Static and dynamic pages take different paths, because rendering a SPA costs an
-order of magnitude more than fetching HTML and the two should not compete for
-the same budget.
+> The floor and the ceiling are the whole design. A floor without a ceiling
+> still lets one tenant dominate. A ceiling without a floor still starves the
+> small ones.
 
-That design carries **200k+ requests a day across tenants** with predictable
-resource use — and, more importantly, a pathological site slows down its own
-account and nobody else's.
+**200k+ requests a day across tenants** — and a pathological site slows down its
+own account and nobody else's.
 
-### Tables: query the file, don't load it
+### 3 · Tables — never hold the file in memory
 
-A 50,000-row sheet is not large until you load it to answer one question, and
-then do that per tenant, continuously. At 250 MB and 100k rows the naive path is
-a memory ceiling waiting to be hit in production.
+A 50,000-row sheet is not large until you load it to answer one question, per
+tenant, continuously. So nothing is loaded. The whole path streams:
 
-I moved that path to **DuckDB over GCS streaming**: query the file where it
-lives, project only the columns needed, never materialise the whole table. Peak
-memory became a function of the query rather than of the file.
+- **Signed URL** — scoped, expiring access to the object in GCS, without routing
+  bytes through the service.
+- **DuckDB** — queries the file where it lives, projecting only the columns the
+  question needs.
+- **Parquet streaming** — columnar reads touch what they need and skip the rest.
 
-### Retrieval: move the index to a store built for the access pattern
+Peak memory becomes a function of the **query**, not the **file**. That is what
+lets the service accept **200 MB CSV uploads** on the same pods that serve
+everything else, rather than a separate fleet sized for the worst spreadsheet
+anyone might upload.
 
-The retrieval workload is search — filtered, ranked, hybrid lexical and vector
-lookup over a large corpus. It was being served by a document database, which is
-excellent at being a document database and mediocre at being a search engine.
+### 4 · Retrieval — a store built for the access pattern
 
-I led the migration of **54M+ documents from MongoDB to OpenSearch**: a backfill
-running against live traffic, dual-write through the cutover, then a per-tenant
-switch of the read path so the blast radius of any problem was one account
-rather than the platform.
+The workload is search: filtered, ranked, hybrid lexical and vector lookup. It
+was being served by a document database — excellent at being a document
+database, mediocre at being a search engine.
 
-That change is where most of the win came from — **p85 retrieval of around 10s
-became a sub-second p95**, and the run rate dropped by roughly **$130,000 a
-year**.
+- **Migrated 54M+ documents** from MongoDB to OpenSearch.
+- **Backfilled against live traffic**, dual-writing through the cutover.
+- **Switched the read path per tenant**, so any blast radius was one account
+  rather than the platform.
+- **~10s p85 → sub-second p95**, and **~$130k/yr** off the run rate.
 
-The lesson generalises: almost nothing gets fast by being rewritten. It gets
-fast by moving data to a store designed for how you actually read it.
+> Almost nothing gets fast by being rewritten. It gets fast by moving data to a
+> store designed for how you actually read it.
+
+### 5 · Running it
+
+Owning a service means owning what it costs and how you debug it at 2am.
+
+- **Standardised logging** — consistent structure and correlation, so "what
+  happened to this tenant's crawl" is one query rather than an archaeology
+  expedition across five formats.
+- **Tuned horizontal pod autoscaling** — the defaults were provisioned for a
+  peak that rarely arrived, the most invisible way to waste money in Kubernetes.
+  Thresholds matched to the real load shape cut resource use at the same
+  throughput.
 
 ## The hard part
 
-Not the backfill. Fifty-four million documents is a throughput problem, and
-throughput problems are tractable.
+**Agreeing what "the same results" meant.**
 
-The hard part was **agreeing what "the same results" meant.** A document store
-and a search engine do not rank identically, and they should not — better
-retrieval was the entire point. So "did the migration work?" could not be
+Backfilling 54M documents is a throughput problem, and those are tractable. But
+a document store and a search engine do not rank identically — and should not,
+since better retrieval was the point. So "did the migration work?" could not be
 answered by diffing result sets.
 
-What made it answerable was instrumenting retrieval quality *before* the
-cutover: capturing real queries, scoring what came back, and working with
-product and customer-success teams on what a good answer actually looks like for
-a support bot. That turned an argument about opinions into a comparison of
-numbers, which is the only way a change like this gets signed off.
+What made it answerable: instrumenting retrieval quality **before** the cutover.
+Capturing real queries, scoring what came back, and agreeing with product and
+customer success what a good answer looks like for a support bot. That turned an
+argument about opinions into a comparison of numbers.
 
-The second hard part is quieter: **every source type fails differently.** A
-Google Sheet gets its permissions revoked. A PDF is a scan with no text layer. A
-site adds a bot wall halfway through a crawl. Making those legible to a
-non-technical customer — *this source is stale, and here is why* — is most of
-the difference between a knowledge base people trust and one they stop updating.
+**Every source type fails differently.** A Sheet loses its permissions. A PDF is
+a scan with no text layer. A site adds a bot wall mid-crawl. Making that legible
+to a non-technical customer — *this source is stale, and here is why* — is most
+of the difference between a knowledge base people trust and one they quietly
+stop updating.
 
 ## Where it landed
 
@@ -161,21 +162,19 @@ the difference between a knowledge base people trust and one they stop updating.
 | Retrieval latency | ~10s p85 | **&lt;1s p95** |
 | Documents indexed | — | **54M+ migrated, 95M total** |
 | Retrieval calls served | — | **1M/day** |
-| Crawl throughput | best effort | **200k+ req/day**, scheduled |
+| Crawl throughput | best effort | **200k+ req/day**, fair-shared |
+| Largest CSV handled | in-memory ceiling | **200 MB**, streamed |
 | Infra run rate | baseline | **~$130k/yr lower** |
 | Source types | — | **FAQs, websites, tables, files** |
 
-Beyond the numbers: voice bots became viable on top of the Knowledge Base, which
-they had not been at ten seconds.
+Beyond the numbers: **voice bots became viable**, which they had not been at ten
+seconds.
 
 ## What I'd do differently
 
-**Instrument retrieval quality on day one.** We built the measurement because we
-needed it to justify a migration. It should have existed from the start — it is
-the only signal that says whether the product is getting better, and
-retrofitting it under deadline is the most stressful way to acquire it.
-
-**Treat ingest as the product, not the plumbing.** The crawler was scoped as a
-background job, and background jobs get background-job design. Ingest is
-actually half the product: the difference between a good and a bad knowledge
-base is usually decided upstream of retrieval entirely.
+- **Instrument retrieval quality on day one.** We built it to justify a
+  migration. It is the only signal that says whether the product is getting
+  better, and retrofitting it under deadline is the worst way to acquire it.
+- **Treat ingest as the product, not the plumbing.** The crawler was scoped as a
+  background job and got background-job design. The difference between a good
+  and a bad knowledge base is usually decided upstream of retrieval entirely.
