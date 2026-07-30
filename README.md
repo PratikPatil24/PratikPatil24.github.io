@@ -16,6 +16,8 @@ Built for engineers whose best argument is a number.
 
 ![Instrument portfolio — dark](./docs/preview-dark.png)
 
+<sub>Light mode is designed, not inverted → [preview](./docs/preview-light.png)</sub>
+
 </div>
 
 ---
