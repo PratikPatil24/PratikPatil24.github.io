@@ -10,7 +10,7 @@ file tree.
 
 > **Content lives in `src/content/`. Components never hold copy.**
 
-Every string a visitor reads comes from `site.config.ts` or a markdown file in
+Every string a visitor reads comes from `site.json` or a markdown file in
 `src/content/work/`. Components take props and render them.
 
 This is what makes the template forkable. Someone who clones it can be looking
@@ -26,7 +26,7 @@ shape of content does this need?"* — which is the right question, and it is wh
 ## The data flow
 
 ```
-site.config.ts ──┐
+site.json ───────┐
                  ├─► zod (build time) ─► typed objects ─► server components ─► HTML
 work/*.md ───────┘                                             │
                                                                └─► out/  (static files)
@@ -43,15 +43,17 @@ There is no runtime data fetching anywhere. Everything resolves during
 ## Validation at the boundary
 
 `src/content/schema.ts` defines zod schemas for the site config and for case
-study frontmatter. `site.config.ts` ends with:
+study frontmatter. `site.config.ts` is a five-line loader:
 
 ```ts
-export const site: SiteConfig = siteConfigSchema.parse(config);
+import raw from "./site.json";
+export const site: SiteConfig = siteConfigSchema.parse(raw);
 ```
 
-`satisfies SiteConfig` on the object literal catches *shape* errors while you
-type. `.parse()` catches *value* errors when you build — a malformed email, a
-summary over its length budget, a date that is not `YYYY-MM`.
+Content is JSON so that changing it needs no TypeScript. The cost of that is
+losing compile-time checking and comments; `.parse()` buys back the checking —
+a malformed email, a summary over its length budget, a date that is not
+`YYYY-MM` — and `docs/CONTENT.md` carries what would have been comments.
 
 Types disappear at runtime; schemas do not. The build failing with
 

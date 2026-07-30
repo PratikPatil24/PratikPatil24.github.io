@@ -1,9 +1,9 @@
 ---
 title: "Agent orchestration where behaviour ships as configuration, not code"
-summary: "A configurable agentic AI platform: prompts, models, tools and profiles driven by API and message queue, over a RAG/API/database/events tool layer. Built before agent platforms were a category."
+summary: "A configurable agentic AI platform: prompts, models, tools and profiles driven by API and message queue, over a seven-tool layer granted per profile. Built before agent platforms were a category."
 org: "Turtlemint"
 period: "2022 — 2025"
-order: 1
+order: 2
 featured: true
 tags:
   - Agent orchestration
@@ -12,20 +12,21 @@ tags:
   - Azure OpenAI
   - Tech lead
 metrics:
-  - label: "Behaviour changes"
-    value: "0 deploys"
-    note: "Prompts, models and tools became reviewed configuration"
+  - label: "Behaviour change"
+    value: "minutes"
+    delta: { from: "days", to: "minutes" }
+    note: "Config with an approver, instead of a release cycle"
   - label: "Assistant users"
-    value: "200k+"
-    note: "Across WhatsApp, an embeddable SDK and Zendesk"
+    value: "1.5 lakh+"
+    note: "150,000+ across WhatsApp, an embeddable SDK and Zendesk"
   - label: "Tool types"
-    value: "4"
-    note: "RAG, API, database and event tools, granted per agent profile"
+    value: "7+"
+    note: "Retrieval, compute, analytics, action, escalation — granted per profile"
   - label: "Pod"
     value: "3–4"
     unit: "engineers"
     note: "Tech-led, and hired end to end"
-seoDescription: "Architecting a configurable agentic AI platform at Turtlemint — dynamic prompts, models, tools and profiles behind an API, powering a 200k+ user assistant across three channels."
+seoDescription: "Architecting a configurable agentic AI platform at Turtlemint — dynamic prompts, models, tools and profiles behind an API, powering a 1.5 lakh+ user assistant across three channels."
 ---
 
 ## The problem
@@ -55,9 +56,9 @@ we designed one.
   the same engine with materially different behaviour.
 - **Small pod.** Three to four engineers. Anything we built, we also had to keep
   running.
-- **Brownfield, not greenfield.** The assistant was only worth anything if it
-  could reach the documents, databases and internal APIs the business already
-  ran on.
+- **It had to plug into what already existed.** The assistant was only worth
+  anything if it could reach the documents, databases and internal APIs the
+  business already ran on.
 
 ## What I built
 
@@ -71,39 +72,50 @@ tools it is allowed to hold, and its limits. Sales runs one profile. Operations
 runs another. They share one engine and one deployment.
 
 Adding a variant stopped being a pull request and became a configuration change
-with an author and an approver. That is the whole thesis of the platform, and it
-is why the headline figure is **zero deploys** rather than a latency number: the
-win was moving behaviour out of the release cycle *without* moving it out of
-review.
+with an author and an approver. Changing how an agent behaves went from a
+release cycle to **minutes** — and, more importantly, stayed reviewable while it
+did. Moving behaviour out of the release cycle without moving it out of review
+is the whole thesis of the platform.
 
 ### The tool layer — how an agent does anything
 
-The more interesting half. I designed four kinds of tool a profile could be
-granted:
+The more interesting half, and the part I would build the same way again. A
+profile could be granted any of these:
 
 | Tool | What it gives the agent |
 | --- | --- |
 | **RAG** | Grounded retrieval over policy documents and internal knowledge, so answers cite something real instead of improvising |
 | **API** | Typed calls into existing internal services — how the assistant *does* things rather than describing them |
-| **Database** | Bounded, read-shaped queries for the questions documents cannot answer |
+| **Database** | Read-only queries, scoped in advance, for the questions documents cannot answer |
+| **ClickHouse** | Analytical queries over event and behavioural data, for questions that are aggregations rather than lookups |
+| **Python** | Sandboxed computation, for the cases where the answer needs arithmetic rather than recall |
 | **Events** | Publishing into the message queue, so an agent can start an asynchronous workflow |
+| **Transfer to human** | A structured handoff when confidence, policy or intent said stop |
 
-That last one matters more than it looks. Once an agent can emit an event it
-stops being a chat box and becomes a **participant in the existing event-driven
-architecture** — which is where the real work of the business already happened.
-An agent that can only talk is a demo. An agent that can put a message on a
-queue is a colleague.
+Two of those matter more than they look.
 
-Because tools are granted per profile rather than compiled into the agent, the
-blast radius of any capability is a decision someone signs off on. In a
-regulated domain that is not a nicety; it is the entire safety argument.
+**Events**, because once an agent can publish one it stops being a chat box and
+becomes a **participant in the existing event-driven architecture** — which is
+where the real work of the business already happened. An agent that can only
+talk is a demo. An agent that can put a message on a queue is a colleague.
+
+**Transfer to human**, because a production assistant in insurance is judged as
+much on when it declines as on when it answers. Making escalation a first-class
+tool — with the conversation state and the reason attached — rather than a
+fallback that fires when parsing fails, is the difference between a system
+operations trusts and one they route around.
+
+And because tools are granted **per profile** rather than compiled into the
+agent, the blast radius of every capability is a decision someone signs off on.
+A sales profile never held the tools an operations profile did. In a regulated
+domain that is not a nicety; it is the entire safety argument.
 
 ### What ran on it
 
 On top of the platform I led the **AI insurance assistant** — LangChain and
 Azure OpenAI, grounded in documents, databases and internal APIs — and we
 shipped it across a **multi-channel chat platform: WhatsApp, an embeddable SDK
-and Zendesk, serving 200k+ users**.
+and Zendesk, serving 1.5 lakh+ (150,000+) users**.
 
 One engine. One configuration surface. Three very different front doors, and two
 internal customers with opposing requirements, neither of whom needed a fork.
@@ -132,11 +144,12 @@ prompt engineering the previous quarter.
 
 ## Where it landed
 
-- A **200k+ user assistant** live across three channels, on one engine.
+- A **1.5 lakh+ user assistant** live across three channels, on one engine.
 - Behaviour changes moved from *deploy* to *configuration with an approver* —
   faster to change and, more importantly, possible to audit.
 - Sales and operations served from the same platform without a fork.
-- Four composable tool types that let agents retrieve, act and publish.
+- Seven composable tool types that let agents retrieve, compute, act, escalate
+  and publish.
 - A pod of 3–4 engineers, hired and run end to end, with design docs and design
   reviews as the default rather than the exception.
 

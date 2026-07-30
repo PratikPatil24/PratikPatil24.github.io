@@ -3,7 +3,7 @@ title: "Retrieval that answers in under a second, a million times a day"
 summary: "The AI Knowledge Base behind HighLevel's conversational and voice bots — ingest, index and retrieval across 95M documents, rebuilt from a 10-second p85 to a sub-second p95."
 org: "HighLevel"
 period: "2025 — now"
-order: 2
+order: 1
 featured: true
 tags:
   - Retrieval

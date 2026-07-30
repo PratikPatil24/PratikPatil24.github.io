@@ -83,7 +83,7 @@ function PersonJsonLd() {
   return (
     <script
       type="application/ld+json"
-      // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD must be raw text; the source is site.config.ts, never user input
+      // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD must be raw text; the source is site.json, never user input
       dangerouslySetInnerHTML={{ __html: JSON.stringify(json) }}
     />
   );

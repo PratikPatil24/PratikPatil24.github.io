@@ -1,4 +1,4 @@
-import { BrandIcon } from "@/components/ui/icon";
+import { SocialLinks } from "@/components/ui/social-links";
 import { site } from "@/content/site.config";
 
 /**
@@ -15,24 +15,7 @@ export function Footer() {
           © {year} {site.name.toUpperCase()} · {site.location.toUpperCase()}
         </p>
 
-        <ul className="flex items-center gap-4">
-          {site.socials.map((social) => {
-            const isExternal = social.href.startsWith("http");
-            return (
-              <li key={social.label}>
-                <a
-                  href={social.href}
-                  target={isExternal ? "_blank" : undefined}
-                  rel={isExternal ? "noopener noreferrer" : undefined}
-                  className="flex items-center gap-2 font-mono text-[11px] text-ink-muted tracking-[0.06em] transition-colors hover:text-accent motion-reduce:transition-none"
-                >
-                  <BrandIcon name={social.icon} className="size-[14px]" />
-                  {social.label.toUpperCase()}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+        <SocialLinks variant="labelled" />
 
         <p className="font-mono text-[11px] text-ink-faint tracking-[0.06em]">
           <a

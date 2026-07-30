@@ -69,7 +69,7 @@ Symptom when it is missing: the page loads with no styles and no JavaScript.
    - **Apex** (`example.com`) — four `A` records to `185.199.108.153`,
      `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
    - **Subdomain** (`www.example.com`) — a `CNAME` to `you.github.io`
-3. Update `url` in `src/content/site.config.ts`. This is not cosmetic — it
+3. Update `url` in `src/content/site.json`. This is not cosmetic — it
    drives canonical links, OG tags and the sitemap.
 4. **Settings → Pages → Custom domain**, then tick **Enforce HTTPS** once the
    certificate is issued (usually a few minutes, sometimes an hour).

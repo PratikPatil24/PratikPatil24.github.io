@@ -1,5 +1,5 @@
 import { Action } from "@/components/ui/action";
-import { BrandIcon } from "@/components/ui/icon";
+import { SocialLinks } from "@/components/ui/social-links";
 import { site } from "@/content/site.config";
 
 /**
@@ -40,14 +40,7 @@ export function Contact() {
             <Action href={`mailto:${email}`} external variant="primary">
               {email}
             </Action>
-            {site.socials
-              .filter((social) => social.icon !== "mail")
-              .map((social) => (
-                <Action key={social.label} href={social.href} external variant="outline">
-                  <BrandIcon name={social.icon} className="size-4" />
-                  {social.label}
-                </Action>
-              ))}
+            <SocialLinks variant="button" exclude={["mail"]} />
           </div>
 
           <p className="mt-10 font-mono text-[11px] text-ink-faint tracking-[0.06em]">

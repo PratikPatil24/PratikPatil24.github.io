@@ -28,7 +28,7 @@ export function Work({
       title="Selected work"
       intro={
         <p>
-          The two halves of an AI platform — orchestration and retrieval — and the
+          The two halves of an AI platform — retrieval and orchestration — and the
           pipelines underneath them. Each written up properly: the problem, the
           constraints, what I built, and what I would do differently. Numbers are
           measured, not estimated.

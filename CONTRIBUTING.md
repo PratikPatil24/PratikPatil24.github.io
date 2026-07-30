@@ -6,7 +6,7 @@ shapes what is worth changing.
 ## Just want to use it?
 
 You do not need to contribute anything — fork it, replace
-`src/content/site.config.ts`, deploy. See
+`src/content/site.json`, deploy. See
 [docs/CUSTOMIZING.md](./docs/CUSTOMIZING.md).
 
 If you build something with it, open a

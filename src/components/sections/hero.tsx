@@ -92,14 +92,14 @@ export function Hero() {
         {second && <MetricPanel metric={second} className="lg:col-span-5" />}
 
         {/* ---- Supporting numbers --------------------------------------- */}
-        {rest.map((metric, index) => (
+        {rest.map((metric) => (
           <MetricPanel
             key={metric.label}
             metric={metric}
             size="sm"
-            // One accent tile, and always the same one, so the eye has a
-            // single place to land rather than four competing highlights.
-            accent={index === 1}
+            // Which tile is highlighted is a content decision, set by
+            // `accent: true` in site.json — not a position in this array.
+            accent={metric.accent}
             className="sm:col-span-1 lg:col-span-3"
           />
         ))}

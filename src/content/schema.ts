@@ -4,13 +4,13 @@ import { z } from "zod";
  * The shape of every piece of content on this site.
  *
  * Why a schema and not just TypeScript types? Because types vanish at runtime.
- * These schemas run during the build, so a typo in `site.config.ts` or a case
+ * These schemas run during the build, so a typo in `site.json` or a case
  * study's frontmatter fails the build with a precise message ("metrics.1.value
  * is required") instead of rendering an empty panel that nobody notices for
  * three months.
  *
- * If you forked this: you never edit this file. You edit `site.config.ts`,
- * and this file tells you when you got it wrong.
+ * If you forked this: you never edit this file. You edit `site.json`, and
+ * this file tells you when you got it wrong.
  */
 
 const isoMonth = z.string().regex(/^\d{4}-\d{2}$/, "Use YYYY-MM, e.g. 2025-04");
@@ -29,9 +29,9 @@ const url = z.url("Must be a full URL including https://");
  * makes the panels read like instruments instead of bullet points.
  */
 export const metricSchema = z.object({
-  /** Short uppercase label, e.g. "DAILY API CALLS". Keep under ~22 chars. */
+  /** Short label, rendered uppercase. Keep it under ~24 characters. */
   label: z.string().min(1).max(28),
-  /** The headline figure, e.g. "15M+" or "0.5s". */
+  /** The headline figure, e.g. "95M" or "0.5s". */
   value: z.string().min(1).max(12),
   /** Optional unit or qualifier rendered small beside the value. */
   unit: z.string().max(16).optional(),
@@ -42,6 +42,11 @@ export const metricSchema = z.object({
    * `from` is the old value, `to` the new one, both as display strings.
    */
   delta: z.object({ from: z.string().max(12), to: z.string().max(12) }).optional(),
+  /**
+   * Inverts this panel to the accent colour. Use it on exactly one metric —
+   * the eye needs a single place to land, and two highlights is none.
+   */
+  accent: z.boolean().default(false),
 });
 export type Metric = z.infer<typeof metricSchema>;
 
@@ -108,7 +113,7 @@ export const skillGroupSchema = z.object({
 export type SkillGroup = z.infer<typeof skillGroupSchema>;
 
 /* -------------------------------------------------------------------------
-   Case studies — frontmatter for files in src/content/work/*.mdx
+   Case studies — frontmatter for files in src/content/work/*.md
    ------------------------------------------------------------------------- */
 
 export const caseStudyFrontmatterSchema = z.object({

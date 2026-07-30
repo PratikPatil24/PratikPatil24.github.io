@@ -1,27 +1,29 @@
 ---
-title: "Two million records a run, against schemas that keep changing"
-summary: "A high-volume reconciliation system and a multi-tenant extraction pipeline for insurance operations — built for messy inputs, partial failure and schemas nobody controls."
+title: "Extracting 2,000 policy documents a day from formats nobody controls"
+summary: "A multi-tenant pipeline that turns insurance policy documents into structured data, and the reconciliation system that checks the result — built for messy inputs and partial failure."
 org: "Turtlemint"
 period: "2022 — 2025"
 order: 3
 featured: true
 tags:
   - Data pipelines
-  - Reliability
+  - Document extraction
   - Multi-tenancy
-  - PostgreSQL
+  - Reliability
   - Kafka
 metrics:
-  - label: "Records per run"
-    value: "2M"
-    note: "Reconciliation across sources"
-  - label: "Policies per day"
+  - label: "Policies extracted"
     value: "2,000+"
-    unit: "extracted"
-  - label: "Schema shape"
-    value: "flexible"
-    note: "Inputs defined by insurers, not by us"
-seoDescription: "Building a 2M-record reconciliation system and multi-tenant document extraction pipeline for insurance operations at Turtlemint."
+    unit: "/day"
+    note: "Per-tenant pipelines, isolated so one bad batch stays local"
+  - label: "Records reconciled"
+    value: "2M"
+    unit: "/run"
+    note: "Streamed and checkpointed, resumable rather than restartable"
+  - label: "Partner schemas"
+    value: "config"
+    note: "A format change is a config edit, not an incident"
+seoDescription: "A multi-tenant insurance policy document extraction pipeline and a 2M-record reconciliation system at Turtlemint — built for schemas set by whoever issued them."
 ---
 
 ## The problem
@@ -56,6 +58,16 @@ This is the sort of system where the constraints *are* the design.
 
 ## What I built
 
+### Extraction, per tenant
+
+Policy documents arrive from whoever issued them, in whatever shape they chose.
+The pipeline runs **per tenant** and processes **2,000+ policies a day**, so one
+account's backlog or malformed batch is bounded to that account.
+
+Failures are **quarantined with the reason attached** rather than dropped. In a
+financial workflow a silently skipped record is far worse than a loudly failed
+one — the first is discovered by an auditor, the second by an engineer.
+
 ### Reconciliation with flexible schemas
 
 The core decision was to stop treating incoming data as if it had a fixed
@@ -72,14 +84,6 @@ level, source attributed, explainable to a human who has to act on it.
 Two million records per run is a batching and memory-shape problem: stream,
 chunk, never hold the full set, checkpoint so a failure resumes rather than
 restarts.
-
-### Multi-tenant extraction
-
-Document extraction ran as a per-tenant pipeline processing **2,000+ policies a
-day**, with tenant isolation so one account's backlog or bad batch is bounded.
-Failures are quarantined with the reason attached rather than dropped, because
-in a financial workflow a silently skipped record is far worse than a loudly
-failed one.
 
 ### Event-driven, on purpose
 

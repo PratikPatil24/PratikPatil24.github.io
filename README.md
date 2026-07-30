@@ -52,7 +52,7 @@ specifications rather than from marketing sites:
 
 | | |
 | --- | --- |
-| **One file to edit** | All content lives in [`src/content/site.config.ts`](./src/content/site.config.ts). No component holds copy. |
+| **One file to edit** | All content lives in [`src/content/site.json`](./src/content/site.json) — plain JSON, no TypeScript required. No component holds copy. |
 | **Validated content** | Zod schemas run at build time — a bad email or an over-long summary fails the build with the field named, instead of rendering an empty panel. |
 | **Case studies in Markdown** | Long-form write-ups in `src/content/work/*.md`, compiled at build time with Shiki syntax highlighting. Zero client JavaScript for content. |
 | **Per-page OG images** | Generated at build time from your own content. Sharing a case study previews *that* case study's title and metrics. |
@@ -77,11 +77,14 @@ Open <http://localhost:3000>.
 
 Then, in order:
 
-1. **[`src/content/site.config.ts`](./src/content/site.config.ts)** — your name,
-   role, metrics, experience, stack, links. This is 90% of the work.
+1. **[`src/content/site.json`](./src/content/site.json)** — your name, role,
+   metrics, experience, stack, links. This is 90% of the work, and it is plain
+   JSON: no TypeScript, no components, no build knowledge required.
 2. **`src/content/work/*.md`** — replace the four case studies with your own.
 3. **`public/`** — swap `pratik.png` for your avatar.
 4. **`src/app/globals.css`** — change `--c-accent` if vermilion is not you.
+
+Every field is documented in **[docs/CONTENT.md](./docs/CONTENT.md)**.
 
 Full walkthrough: **[docs/CUSTOMIZING.md](./docs/CUSTOMIZING.md)**.
 
@@ -118,7 +121,8 @@ src/
 │   ├── sections/            # Hero, Work, Approach, Experience, Stack, Contact
 │   └── motion/              # the one entrance animation
 ├── content/
-│   ├── site.config.ts       # ← YOUR CONTENT
+│   ├── site.json            # ← YOUR CONTENT (plain JSON)
+│   ├── site.config.ts       # loads + validates it; you never edit this
 │   ├── schema.ts            # zod schemas; the build's guard rails
 │   └── work/*.md            # case studies
 └── lib/                     # content loading, markdown, fonts, helpers

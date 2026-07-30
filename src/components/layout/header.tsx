@@ -4,7 +4,7 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { BrandIcon } from "@/components/ui/icon";
+import { SocialLinks } from "@/components/ui/social-links";
 import { site } from "@/content/site.config";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./theme-toggle";
@@ -85,24 +85,7 @@ export function Header() {
         </nav>
 
         <div className="ml-auto flex items-center gap-1.5 md:ml-0">
-          <ul className="hidden items-center gap-1 sm:flex">
-            {site.socials.map((social) => {
-              const isExternal = social.href.startsWith("http");
-              return (
-                <li key={social.label}>
-                  <a
-                    href={social.href}
-                    target={isExternal ? "_blank" : undefined}
-                    rel={isExternal ? "noopener noreferrer" : undefined}
-                    className="grid size-8 place-items-center rounded-chip text-ink-muted transition-colors hover:text-accent motion-reduce:transition-none"
-                    aria-label={social.label}
-                  >
-                    <BrandIcon name={social.icon} className="size-[15px]" />
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
+          <SocialLinks variant="icon" className="hidden sm:flex" />
 
           <ThemeToggle />
 

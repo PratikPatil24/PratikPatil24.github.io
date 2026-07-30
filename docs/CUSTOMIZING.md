@@ -7,8 +7,11 @@ longer than the code — that is by design.
 
 ## 1. The one file that matters
 
-Open **`src/content/site.config.ts`**. Everything the site says about a person
-lives there. No component holds copy, so there is nothing to hunt for.
+Open **`src/content/site.json`**. Everything the site says about a person lives
+there, as plain JSON. No component holds copy, so there is nothing to hunt for —
+and you do not need to know TypeScript to change a word.
+
+Every field is listed in **[CONTENT.md](./CONTENT.md)**.
 
 It is validated against `src/content/schema.ts` when you build. If you get
 something wrong, the build stops and names the field:
@@ -23,30 +26,35 @@ than one that refuses to build.
 
 ### Identity
 
-```ts
-name: "Your Name",
-role: "What you actually are",   // one line, no pipes, no emoji
-location: "City, Country",
-timezone: "Asia/Kolkata",        // IANA name — drives the live clock
-email: "you@example.com",
-avatar: "/you.png",              // put the file in public/
-url: "https://you.github.io",    // canonical origin, no trailing slash
+```json
+{
+  "name": "Your Name",
+  "role": "What you actually are",
+  "location": "City, Country",
+  "timezone": "Asia/Kolkata",
+  "email": "you@example.com",
+  "avatar": "/you.png",
+  "url": "https://you.github.io"
+}
 ```
+
+`role` is one line — no pipes, no emoji. `timezone` is an IANA name and drives
+the live clock. `avatar` is a path inside `public/`.
 
 `url` matters more than it looks: it is what makes Open Graph tags, canonical
 links and the sitemap resolve. Get it wrong and shared links break.
 
 ### The claim
 
-```ts
-hero: {
-  lines: [
-    { text: "I build AI platforms", accent: false },
-    { text: "that hold under load.", accent: true },
+```json
+"hero": {
+  "lines": [
+    { "text": "I build AI platforms", "accent": false },
+    { "text": "that hold under load.", "accent": true }
   ],
-  blurb: "Two sentences. What you do, at what scale, for whom.",
-  ctas: [ /* one or two, no more */ ],
-},
+  "blurb": "Two sentences. What you do, at what scale, for whom.",
+  "ctas": [{ "label": "See the work", "href": "#work", "external": false }]
+}
 ```
 
 `lines` is an array because **where the headline breaks is a design decision**,
@@ -58,22 +66,26 @@ somewhere real.
 
 ### Metrics — the part that makes this template work
 
-```ts
-headlineMetrics: [
-  { label: "Daily API calls", value: "15M+", note: "…" },
+```json
+"headlineMetrics": [
+  { "label": "Documents indexed", "value": "95M", "accent": true, "note": "…" },
   {
-    label: "Retrieval latency",
-    value: "0.5s",
-    unit: "p95",
-    delta: { from: "10s", to: "0.5s" },   // renders a before/after bar
-  },
-],
+    "label": "Retrieval latency",
+    "value": "0.5s",
+    "unit": "p95",
+    "delta": { "from": "10s", "to": "0.5s" }
+  }
+]
 ```
+
+`delta` renders a before/after comparison bar. `accent` inverts the tile to the
+accent colour — set it on exactly one metric.
 
 Between three and six. Rules that keep it honest:
 
 - **Every number must be defensible in an interview.** If you cannot explain
-  how it was measured, cut it.
+  how it was measured, cut it. This is the whole reason the design gives them
+  so much space.
 - `value` is the figure, `unit` is what it counts. They are separate fields so
   the UI can typeset them differently — that is what makes them read as
   instrument readouts.
@@ -95,21 +107,24 @@ rewrite it until it could not.
 
 ### Experience
 
-```ts
+```json
 {
-  company: "HighLevel",
-  href: "https://…",              // optional
-  location: "Remote — Texas, USA",
-  roles: [                        // newest first; promotions render as a trail
-    { title: "Lead Engineer", start: "2026-06", end: null },   // null = current
-    { title: "SDE 3",         start: "2025-04", end: "2026-06" },
+  "company": "HighLevel",
+  "href": "https://…",
+  "location": "Remote — Texas, USA",
+  "focus": "primary",
+  "roles": [
+    { "title": "Lead Engineer", "start": "2026-06", "end": null },
+    { "title": "SDE 3", "start": "2025-04", "end": "2026-06" }
   ],
-  summary: "Two sentences at most.",
-  highlights: [ /* strongest first, lead with a number */ ],
-  stack: ["TypeScript", "OpenSearch"],
-  focus: "primary",               // or "earlier"
+  "summary": "Two sentences at most.",
+  "highlights": ["Strongest first. Lead with a number."],
+  "stack": ["TypeScript", "OpenSearch"]
 }
 ```
+
+List `roles` newest first — promotions render as a trail under the current
+title. `end: null` means current.
 
 `focus: "earlier"` is the important one. It collapses a role into a compact row
 at the bottom of the section. Use it for anything that is true but no longer
@@ -119,20 +134,20 @@ Dates are `YYYY-MM`. `end: null` means current.
 
 ### Skills
 
-Grouped by **the kind of work**, not by "languages / frameworks / tools". At
-most two groups get `emphasis: true`; they render first and tinted.
+Grouped by **the kind of work**, not by "languages / frameworks / tools". Up to
+three groups get `"emphasis": true`; they render first, tinted, as panels.
 
 The ordering is the message. An AI engineer who writes TypeScript should not
 lead with a languages list.
 
 ### Availability
 
-```ts
-availability: {
-  available: true,
-  label: "Open to Lead / Staff AI engineering roles",
-  current: "What you are working on this week",
-},
+```json
+"availability": {
+  "available": true,
+  "label": "Open to Lead / Staff AI engineering roles",
+  "current": "What you are working on this week"
+}
 ```
 
 Drives the hero pill and the status bar. Set `available: false` and both go
@@ -156,8 +171,8 @@ order: 1              # display order; lower is higher
 featured: true        # false → compact row under "Earlier"
 tags: [Retrieval, OpenSearch]
 metrics:
-  - label: "Daily API calls"
-    value: "15M+"
+  - label: "Documents indexed"
+    value: "95M"
 ---
 
 ## The problem
@@ -238,7 +253,7 @@ build time, so there is no external request and no layout shift.
 ```
 
 Section numbers (`01`, `02`, …) are passed as props in each section component,
-so renumber if you drop one. Keep `site.config.ts`'s `nav` array in sync — the
+so renumber if you drop one. Keep the `nav` array in `site.json` in sync — the
 header links to section `id`s.
 
 To add a section: copy `src/components/sections/approach.tsx`, it is the

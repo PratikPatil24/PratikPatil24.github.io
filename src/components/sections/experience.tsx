@@ -21,7 +21,7 @@ export function Experience() {
       title="Experience"
       intro={
         <p>
-          Six years, three companies, one direction of travel — from smart contracts to
+          Six years, four companies, one direction of travel — from smart contracts to
           distributed systems to the AI platforms I build now.
         </p>
       }

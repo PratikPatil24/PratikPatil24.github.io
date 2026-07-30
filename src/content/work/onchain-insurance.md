@@ -1,81 +1,120 @@
 ---
-title: "Traceable insurance workflows on-chain"
-summary: "An earlier chapter — ERC-20, NFT and Hyperledger Fabric workflows for insurance transparency at Turtlemint, and consumer financial products on public chains before that."
-org: "Turtlemint · CakeSoft"
+title: "Four consumer products on public chains, where mistakes are permanent"
+summary: "An NFT marketplace, a decentralised exchange, a mass-payment module and a games platform — led end to end at CakeSoft — plus the on-chain traceability work that followed at Turtlemint."
+org: "CakeSoft · Turtlemint"
 period: "2020 — 2023"
 order: 4
 featured: false
 tags:
   - Solidity
+  - Ethereum
   - Polygon
   - Hyperledger Fabric
   - Earlier work
 metrics:
+  - label: "Products led"
+    value: "4"
+    note: "Marketplace, exchange, mass payments, games"
   - label: "Years on-chain"
     value: "3"
     note: "Before I moved to AI platforms full time"
-  - label: "Products shipped"
-    value: "5"
-    note: "Marketplace, DEX, mass payments, games, insurance traceability"
-seoDescription: "Earlier work: on-chain insurance traceability at Turtlemint, and NFT marketplace, DEX and mass-payment products at CakeSoft."
+  - label: "Token standards"
+    value: "3"
+    note: "ERC-721, ERC-1155 and ERC-20, plus Hyperledger Fabric"
+seoDescription: "Leading four consumer financial products on public chains at CakeSoft, and on-chain insurance traceability at Turtlemint — earlier work that shaped how I build AI platforms now."
 ---
 
-## Why this is filed under "earlier"
+## The problem
 
-I spent three years building on public chains, and it is not what I do now.
-It is here because it explains how I think, not because it is the headline.
+Consumer financial products on a public chain have a property almost no other
+software has: **you cannot take it back.** There is no hot-fix on a deployed
+contract, no quiet re-run of a bad job, no patch that makes yesterday's state
+different. Every transition is public, permanent, and denominated in someone
+else's money.
 
-If you want the version that matters: **blockchain is where I learned to build
-systems where mistakes are permanent.** You cannot hot-fix a deployed contract.
-You cannot quietly re-run a job. Every state transition is public and every bug
-has a price attached, denominated in someone else's money.
+At CakeSoft I led development on four products with exactly that property.
 
-That is an unusually good school for the AI platform work I do now, where the
-failure mode is subtler but the discipline is the same: bound the blast radius,
-make behaviour reviewable before it ships, and assume you will be wrong about
-something.
+At Turtlemint afterwards the question was narrower: insurance customers cannot
+see what happens to a policy or a claim between submission and settlement, and a
+status column in a database is not evidence — anyone with write access can
+change it.
 
-## Turtlemint — traceability where it was actually useful
+## The constraints
 
-Insurance has a real transparency problem: a customer cannot see what happened
-to their policy or their claim between submission and settlement.
-
-I built Web3 workflows using **ERC-20, NFTs, Hyperledger Fabric and Polygon**
-to make parts of that path traceable — a durable, tamper-evident record of what
-happened and when, rather than a state field in a database that anybody with
-write access can change.
-
-The honest assessment: the technology was right for *auditability* and wrong for
-almost everything else in the product. Knowing which is which is the useful
-part, and it is the reason I do not lead with it.
-
-## CakeSoft — consumer products on public chains
-
-Before Turtlemint I shipped four things at CakeSoft, all of them handling real
-money:
-
-- **NFT marketplace** supporting ERC-721 and ERC-1155 with both fixed-price and
-  auction flows. Auctions are where the interesting failure modes live —
-  settlement, refunds, and what happens when a transaction lands late.
-- **A customised decentralised exchange** with multi-entity fee distribution, so
-  fees split across several parties as part of the swap rather than as an
+- **No rollback.** The deploy *is* the release. Design has to happen before the
+  code, because after it there are no second chances.
+- **Every operation has a price.** Gas turns inefficiency into a line item the
+  user pays, so the cost of each call is a design input rather than an
   afterthought.
-- **A mass-payment module** taking a CSV upload and turning it into bulk
-  transactions, which cut both the manual effort and the gas cost of paying a
-  lot of people at once.
-- **A games platform** with transparent pot distribution and automated
-  settlement.
+- **State is public.** Anyone can read everything, so no assumption can stay
+  private.
+- **Real money, small team.** I was the primary engineer across contracts,
+  backend and integration on each product.
+
+## What I built
+
+### CakeSoft — four products, led end to end
+
+**NFT marketplace** on ERC-721 and ERC-1155, covering fixed-price sales and
+auctions. Auctions are where the interesting failure modes live: settlement,
+refunds, and what happens when a transaction lands after the auction closed.
+
+**A customised decentralised exchange** with multi-entity fee distribution
+handled inside the swap itself rather than reconciled afterwards, so fees split
+across several parties atomically with the trade.
+
+**A mass-payment module** that turns a CSV upload into bulk transactions —
+cutting both the manual effort of paying many people and the gas cost of doing
+it one transfer at a time.
+
+**A games platform** with transparent pot distribution and automated settlement,
+where the payout logic being publicly auditable *is* the product.
+
+### Turtlemint — traceability, used narrowly
+
+Web3 workflows on **ERC-20, NFTs, Hyperledger Fabric and Polygon**, giving parts
+of the policy and claims path a durable, tamper-evident record: what happened,
+when, and in what order.
+
+The honest assessment is the useful part. The technology was right for
+**auditability** and wrong for nearly everything else in the product. Knowing
+which is which is the skill — and it is why this page is filed under earlier
+work rather than led with.
+
+## The hard part
+
+**Designing for the mistake you cannot undo.**
+
+Every other environment I have worked in lets you ship, watch, and correct.
+Immutability removes the third step, which changes the first two: you write the
+migration plan before the feature, you reason about the failure path before the
+happy path, and you accept that "we'll fix it in the next release" is not
+available to you.
+
+It is a slow, uncomfortable way to work, and it is the single most useful habit
+I took out of it.
+
+## Where it landed
+
+- **Four consumer products** shipped at CakeSoft, each led end to end.
+- Fee distribution, auction settlement and bulk payouts working atomically
+  rather than reconciled after the fact.
+- Insurance workflows with a tamper-evident audit trail across policy and claim
+  events.
 
 ## What carried over
 
-Three things, all of which I use every week now:
+Three things I use every week on AI platforms — which is the reason this page
+exists at all:
 
-1. **Design for the failure you cannot undo.** Immutability makes you write the
-   migration plan before the feature. That habit is exactly what a 54-million
-   document migration on live traffic needs.
-2. **Gas is a latency budget with a currency symbol.** Optimising contract calls
-   is the same discipline as optimising a retrieval path — know the cost of
-   every operation and stop doing the ones you do not need.
-3. **Public state forces honest interfaces.** When anyone can read your data,
-   you stop relying on private assumptions. That produces better API design in
-   any domain.
+**Design for the failure you cannot undo.** Writing the migration plan before
+the feature is exactly what a 54-million document migration on live traffic
+needs — see [the knowledge base rebuild](/work/ai-knowledge-base).
+
+**Gas is a latency budget with a currency symbol.** Knowing the cost of every
+operation and removing the ones you do not need is the same discipline as
+optimising a retrieval path.
+
+**Public state forces honest interfaces.** When anyone can read your data you
+stop relying on private assumptions, and that produces better API design in any
+domain — including deciding what an agent is allowed to touch.
