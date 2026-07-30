@@ -6,15 +6,24 @@
   "email": "patilgpratik@gmail.com",
   "avatar": "/pratik.png",
   "url": "https://pratikpatil24.github.io",
-
   "hero": {
     "lines": [
-      { "text": "I build the platform layer", "accent": false },
-      { "text": "under AI products.", "accent": true }
+      {
+        "text": "I build the platform layer",
+        "accent": false
+      },
+      {
+        "text": "under AI products.",
+        "accent": true
+      }
     ],
     "blurb": "Lead AI Engineer at HighLevel. I build the two layers every AI product needs and nobody sees: agent orchestration where behaviour ships as reviewed configuration instead of code, and knowledge base retrieval that answers in under a second across 95M documents.",
     "ctas": [
-      { "label": "Read the case studies", "href": "#work", "external": false },
+      {
+        "label": "Read the case studies",
+        "href": "#work",
+        "external": false
+      },
       {
         "label": "Get in touch",
         "href": "mailto:patilgpratik@gmail.com",
@@ -22,13 +31,11 @@
       }
     ]
   },
-
   "availability": {
     "available": true,
     "label": "Open to Lead / Staff AI platform roles",
     "current": "Retrieval quality instrumentation and agent tool design"
   },
-
   "headlineMetrics": [
     {
       "label": "KB retrieval calls",
@@ -40,19 +47,25 @@
       "label": "Retrieval latency",
       "value": "0.5s",
       "unit": "p95",
-      "delta": { "from": "10s", "to": "0.5s" },
+      "delta": {
+        "from": "10s",
+        "to": "0.5s"
+      },
       "note": "After moving the index off MongoDB"
     },
     {
       "label": "Documents indexed",
       "value": "95M",
       "accent": true,
-      "note": "Chunked and embedded, isolated per tenant"
+      "note": "Chunked from FAQs, websites, tables and files — isolated per tenant"
     },
     {
       "label": "Agent behaviour change",
       "value": "minutes",
-      "delta": { "from": "days", "to": "minutes" },
+      "delta": {
+        "from": "days",
+        "to": "minutes"
+      },
       "note": "Config with an approver, instead of a release"
     },
     {
@@ -67,7 +80,6 @@
       "note": "From one migration, against the previous run rate"
     }
   ],
-
   "principles": [
     {
       "title": "Latency is a product decision",
@@ -86,7 +98,6 @@
       "body": "Almost nothing gets fast by being rewritten. It gets fast by moving the data to a store built for how you actually read it, while production keeps serving."
     }
   ],
-
   "experience": [
     {
       "company": "HighLevel",
@@ -94,21 +105,27 @@
       "location": "Remote — Texas, USA",
       "focus": "primary",
       "roles": [
-        { "title": "Lead Engineer", "start": "2026-06", "end": null },
+        {
+          "title": "Lead Engineer",
+          "start": "2026-06",
+          "end": null
+        },
         {
           "title": "Software Development Engineer 3",
           "start": "2025-04",
           "end": "2026-06"
         }
       ],
-      "summary": "Own the AI Knowledge Base end to end — the retrieval layer every conversational and voice bot on the platform reads from.",
+      "summary": "Own the AI Knowledge Base service end to end — multi-source ingest and the retrieval layer every conversational and voice bot on the platform reads from.",
       "highlights": [
-        "Architected the ingest and retrieval pipelines: 1M calls a day over 95M documents, at sub-second p95.",
+        "Built the Knowledge Base as a service: FAQs, websites, tables and files ingested into one retrieval model.",
+        "Shipped four source types with seven ingest modes — website crawls in exact, path and domain mode, CSV and Google Sheets, Markdown, PDF and Docs.",
+        "Sized a single knowledge base to 7,000 URLs, 50,000 table rows and ~40 files, per tenant.",
+        "Architected the retrieval path: 1M calls a day over 95M documents, at sub-second p95.",
         "Led a 54M-document migration from MongoDB to OpenSearch — 10s to 0.5s p95, and ~$130k/yr off the infra bill.",
         "Designed per-account slot scheduling for a Playwright crawler: 200k+ requests a day, without one tenant starving another.",
-        "Moved 250 MB, 100k-row table queries to DuckDB over GCS streaming, so memory scales with the query rather than the file.",
-        "Own the full cycle — product study, design, build, ship, maintain — and guide an SDE 2 on the pod.",
-        "Built retrieval-quality instrumentation with product and customer success, and rebuilt the Knowledge Base UI on a shared component library."
+        "Moved 50k-row table queries to DuckDB over GCS streaming, so memory scales with the query rather than the file.",
+        "Own the full cycle — product study, design, build, ship, maintain — and guide an SDE 2 on the pod."
       ],
       "stack": [
         "TypeScript",
@@ -129,8 +146,16 @@
       "location": "Pune, India — On-site",
       "focus": "primary",
       "roles": [
-        { "title": "Senior Software Engineer", "start": "2022-10", "end": "2025-04" },
-        { "title": "Software Engineer", "start": "2022-04", "end": "2022-09" }
+        {
+          "title": "Senior Software Engineer",
+          "start": "2022-10",
+          "end": "2025-04"
+        },
+        {
+          "title": "Software Engineer",
+          "start": "2022-04",
+          "end": "2022-09"
+        }
       ],
       "summary": "Architected the agentic AI platform behind insurance sales and operations, tech-led the pod that built on it, and hired the AI team.",
       "highlights": [
@@ -157,7 +182,11 @@
       "location": "Pune, India",
       "focus": "primary",
       "roles": [
-        { "title": "Software Development Engineer", "start": "2020-07", "end": "2022-04" }
+        {
+          "title": "Software Development Engineer",
+          "start": "2020-07",
+          "end": "2022-04"
+        }
       ],
       "summary": "Led development on four consumer financial products handling real money on public chains — as the primary engineer across contracts, backend and integration.",
       "highlights": [
@@ -188,7 +217,6 @@
       "stack": ["Python", "REST APIs"]
     }
   ],
-
   "skills": [
     {
       "label": "Agent orchestration",
@@ -285,7 +313,6 @@
       ]
     }
   ],
-
   "education": [
     {
       "school": "Pune Institute of Computer Technology",
@@ -294,7 +321,6 @@
       "note": "CGPA 9.19"
     }
   ],
-
   "awards": [
     {
       "title": "Winner, Smart India Hackathon 2020",
@@ -314,24 +340,45 @@
       "note": "Recognised Best ACM Student Chapter in India, 2018."
     }
   ],
-
   "socials": [
-    { "label": "GitHub", "href": "https://github.com/PratikPatil24", "icon": "github" },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/PratikPatil24",
+      "icon": "github"
+    },
     {
       "label": "LinkedIn",
       "href": "https://www.linkedin.com/in/pratikpatil24/",
       "icon": "linkedin"
     },
-    { "label": "Email", "href": "mailto:patilgpratik@gmail.com", "icon": "mail" }
+    {
+      "label": "Email",
+      "href": "mailto:patilgpratik@gmail.com",
+      "icon": "mail"
+    }
   ],
-
   "nav": [
-    { "label": "Work", "href": "#work", "external": false },
-    { "label": "Approach", "href": "#approach", "external": false },
-    { "label": "Experience", "href": "#experience", "external": false },
-    { "label": "Contact", "href": "#contact", "external": false }
+    {
+      "label": "Work",
+      "href": "#work",
+      "external": false
+    },
+    {
+      "label": "Approach",
+      "href": "#approach",
+      "external": false
+    },
+    {
+      "label": "Experience",
+      "href": "#experience",
+      "external": false
+    },
+    {
+      "label": "Contact",
+      "href": "#contact",
+      "external": false
+    }
   ],
-
   "seo": {
     "description": "Lead AI Engineer in Pune. I build the platform layer under AI products — agent orchestration where behaviour ships as config, and KB retrieval at 1M calls a day over 95M documents.",
     "keywords": [
