@@ -17,7 +17,7 @@ It is validated against `src/content/schema.ts` when you build. If you get
 something wrong, the build stops and names the field:
 
 ```
-Invalid frontmatter in src/content/work/onchain-insurance.md:
+Invalid frontmatter in src/content/work/onchain-products.md:
   · metrics.1.value: Too big: expected string to have <=12 characters
 ```
 

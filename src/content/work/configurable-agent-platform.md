@@ -17,16 +17,16 @@ metrics:
     delta: { from: "days", to: "minutes" }
     note: "Config with an approver, instead of a release cycle"
   - label: "Assistant users"
-    value: "1.5 lakh+"
-    note: "150,000+ across WhatsApp, an embeddable SDK and Zendesk"
+    value: "150k+"
+    note: "Across WhatsApp, an embeddable SDK and Zendesk"
   - label: "Tool types"
-    value: "7+"
+    value: "7"
     note: "Retrieval, compute, analytics, action, escalation — granted per profile"
   - label: "Pod"
     value: "3–4"
     unit: "engineers"
     note: "Tech-led, and hired end to end"
-seoDescription: "Architecting a configurable agentic AI platform at Turtlemint — dynamic prompts, models, tools and profiles behind an API, powering a 1.5 lakh+ user assistant across three channels."
+seoDescription: "A configurable agentic AI platform at Turtlemint — prompts, models, tools and profiles behind an API, powering a 150,000+ user assistant across three channels."
 ---
 
 ## The problem
@@ -109,8 +109,8 @@ is the entire safety argument.
 - **The AI insurance assistant** — LangChain and Azure OpenAI, grounded in
   documents, databases and internal APIs.
 - **Three channels** — WhatsApp, an embeddable SDK, and Zendesk.
-- **1.5 lakh+ (150,000+) users**, two internal customers with opposing
-  requirements, neither needing a fork.
+- **150,000+ users**, two internal customers with opposing requirements,
+  neither needing a fork.
 
 ## The hard part
 
@@ -137,7 +137,7 @@ engineering the previous quarter.
 
 ## Where it landed
 
-- **1.5 lakh+ user assistant**, live across three channels, on one engine.
+- **A 150,000+ user assistant**, live across three channels, on one engine.
 - **Behaviour changes: deploy → configuration with an approver.** Faster to
   change and, more importantly, possible to audit.
 - **Sales and operations from the same platform**, without a fork.

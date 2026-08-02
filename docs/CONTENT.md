@@ -51,7 +51,7 @@ form the row beneath.
 | Field | Type | Limit | Notes |
 | :-- | :-- | :-- | :-- |
 | `label` | string | ≤ 28 | Rendered uppercase in mono. |
-| `value` | string | ≤ 12 | The figure itself, e.g. `95M`, `0.5s`, `1.5 lakh+`. |
+| `value` | string | ≤ 12 | The figure itself, e.g. `95M`, `0.5s`, `150k+`. |
 | `unit` | string | ≤ 16 | Optional. Typeset small beside the value — that separation is what makes these read as instrument readouts. |
 | `note` | string | ≤ 90 | Optional single line of context. Omit rather than pad. |
 | `delta` | `{from, to}` | ≤ 12 each | Renders a before/after comparison bar. |
