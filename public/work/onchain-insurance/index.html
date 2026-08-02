@@ -1,0 +1,90 @@
+<!doctype html>
+<!--
+  Redirect stub for a renamed case study.
+
+  This page was published at /work/onchain-insurance before the slug was
+  changed to /work/onchain-products (the page is titled "Four consumer
+  products on public chains", so the old slug contradicted it). Static export
+  has no server, so a shared link to the old URL can only be rescued by a
+  document that redirects itself.
+
+  Two mechanisms, deliberately:
+
+  · The inline script is the real one. It rewrites the current path rather
+    than jumping to a fixed URL, so it stays correct under any `basePath`
+    (the Pages workflow computes one) and whether or not the request carried
+    a trailing slash. `replace` rather than `assign` keeps this page out of
+    session history — otherwise Back from the new page lands here and bounces
+    the reader straight forward again.
+
+  · The meta refresh is the no-JavaScript fallback. Its URL is relative for
+    the same basePath reason; it assumes the trailing slash that GitHub Pages
+    adds by 301 for directory requests.
+
+  The canonical link points search engines at the new URL so the old one's
+  ranking signal is consolidated rather than split. Deliberately no `noindex`
+  — that would contradict the canonical instead of reinforcing it.
+
+  This file lives in `public/`, which Next copies verbatim into `out/`. It
+  cannot collide with the `work/[slug]` route because `onchain-insurance` is
+  no longer a generated slug.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Moved — Four consumer products on public chains</title>
+    <link rel="canonical" href="../onchain-products/" />
+    <meta http-equiv="refresh" content="0; url=../onchain-products/" />
+    <script>
+      location.replace(
+        location.pathname.replace(/onchain-insurance\/?$/, "onchain-products/") +
+          location.search +
+          location.hash,
+      );
+    </script>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --paper: #f5f2ec;
+        --ink: #0a0a0c;
+        --muted: #6b6b78;
+        --accent: #ff4d1c;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #0a0a0c;
+          --ink: #f2efe9;
+          --muted: #8a8a98;
+        }
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 2rem;
+        background: var(--paper);
+        color: var(--ink);
+        font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, sans-serif;
+      }
+      main {
+        max-width: 30rem;
+      }
+      p {
+        color: var(--muted);
+        margin: 0 0 1.25rem;
+      }
+      a {
+        color: var(--accent);
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>This case study has moved.</p>
+      <a href="../onchain-products/">Four consumer products on public chains &rarr;</a>
+    </main>
+  </body>
+</html>
