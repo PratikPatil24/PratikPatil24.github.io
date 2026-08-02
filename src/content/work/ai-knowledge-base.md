@@ -24,7 +24,7 @@ metrics:
   - label: "Source types"
     value: "4"
     note: "FAQs, websites, tables and files — seven ingest modes between them"
-seoDescription: "Building HighLevel's AI Knowledge Base service — multi-source ingest (FAQs, websites, CSV/Sheets, PDF/Docs) and retrieval at 1M calls a day over 95M documents, sub-second p95."
+seoDescription: "HighLevel's AI Knowledge Base service: ingest from FAQs, websites, sheets and files, and retrieval at 1M calls a day over 95M documents, sub-second p95."
 ---
 
 ## The problem
@@ -37,8 +37,8 @@ two products in one:
 - **Retrieval** must be fast enough to use. At 95M documents, served from the
   general-purpose document store the product launched on, p85 was **~10 seconds**.
 
-Ten seconds is bad for text. For **voice it is not a latency problem, it is a
-product that does not exist** — the caller hung up nine seconds ago.
+Ten seconds is bad for text. For voice it is not a latency problem at all —
+**it is a product that does not exist**. The caller hung up nine seconds ago.
 
 ## The constraints
 

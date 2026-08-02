@@ -21,7 +21,7 @@ metrics:
   - label: "Token standards"
     value: "3"
     note: "ERC-721, ERC-1155 and ERC-20, plus Hyperledger Fabric"
-seoDescription: "Leading four consumer financial products on public chains at CakeSoft, and on-chain insurance traceability at Turtlemint — earlier work that shaped how I build AI platforms now."
+seoDescription: "Four consumer financial products on public chains at CakeSoft, and on-chain policy traceability at Turtlemint — earlier work that shapes how I build AI platforms."
 ---
 
 ## The problem

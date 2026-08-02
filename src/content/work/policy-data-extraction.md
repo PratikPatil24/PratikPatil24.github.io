@@ -38,8 +38,8 @@ Two jobs that are really one job:
    tenants, in formats set by whoever issued them.
 2. **Reconcile** up to **2 million records** per run across those sources.
 
-At that volume, "somebody works out which and why" cannot be a person with a
-spreadsheet.
+At that volume, "somebody works out which ones, and why" cannot be a person with
+a spreadsheet.
 
 ## The constraints
 
