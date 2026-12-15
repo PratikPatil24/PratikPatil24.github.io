@@ -173,6 +173,11 @@ discussion and add it to the showcase.
 [MIT](./LICENSE) — use it, fork it, sell the site you build with it. Attribution
 is appreciated but not required.
 
+The licence covers the code, not the personal content that ships with it — the
+text in `src/content/`, the case studies in `src/content/work/` and the
+photograph in `public/` describe a specific person's career. If you fork this,
+replace them with your own. That is the point.
+
 <div align="center">
 <sub>Built by <a href="https://github.com/PratikPatil24">Pratik Patil</a></sub>
 </div>

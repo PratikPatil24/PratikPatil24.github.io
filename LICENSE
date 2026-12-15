@@ -19,13 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-NOTE ON CONTENT
-
-This licence covers the code. It does not cover the personal content that ships
-with it — the text in `src/content/`, the case studies in `src/content/work/`,
-and the photograph in `public/`, which describe a specific person's career.
-
-If you fork this, replace them with your own. That is the point.
