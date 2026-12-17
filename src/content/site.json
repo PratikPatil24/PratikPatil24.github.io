@@ -17,7 +17,7 @@
         "accent": true
       }
     ],
-    "blurb": "Lead AI Engineer at HighLevel. I build the two layers every AI product needs and nobody sees: agent orchestration where behaviour ships as reviewed configuration instead of code, and knowledge base retrieval that answers in under a second across 95M documents.",
+    "blurb": "Lead AI Engineer at HighLevel. I build the two layers every AI product needs and nobody sees: agent orchestration where behaviour ships as reviewed configuration instead of code, and knowledge base retrieval that answers in under a second across tens of millions of documents.",
     "ctas": [
       {
         "label": "Read the case studies",
@@ -45,19 +45,15 @@
     },
     {
       "label": "Retrieval latency",
-      "value": "0.5s",
+      "value": "<1s",
       "unit": "p95",
-      "delta": {
-        "from": "10s",
-        "to": "0.5s"
-      },
-      "note": "Was ~10s at p85 on MongoDB, before the move to OpenSearch"
+      "note": "About an order of magnitude faster after the move to a search engine"
     },
     {
       "label": "Documents indexed",
-      "value": "95M",
+      "value": "10M+",
       "accent": true,
-      "note": "Chunked from FAQs, websites, tables and files — isolated per tenant"
+      "note": "Tens of millions, from FAQs, websites, tables and files — isolated per tenant"
     },
     {
       "label": "Agent behaviour change",
@@ -71,13 +67,12 @@
     {
       "label": "Assistant users",
       "value": "150k+",
-      "note": "Across WhatsApp, an embeddable SDK and Zendesk"
+      "note": "At Turtlemint, across WhatsApp, an embeddable SDK and Zendesk"
     },
     {
-      "label": "Infra cost removed",
-      "value": "$130k",
-      "unit": "/yr",
-      "note": "From one migration, against the previous run rate"
+      "label": "KB source types",
+      "value": "4",
+      "note": "FAQs, websites, tables and files, normalised into one retrieval model"
     }
   ],
   "principles": [
@@ -119,11 +114,11 @@
       "summary": "Own the AI Knowledge Base service end to end — multi-source ingest and the retrieval layer every conversational and voice bot on the platform reads from.",
       "highlights": [
         "Built the Knowledge Base as a service — FAQs, websites, tables and files, seven ingest modes, normalised into one retrieval model.",
-        "Set the ceilings for one knowledge base: 7,000 URLs, 50,000 table rows and ~40 files.",
-        "Architected the retrieval path: 1M calls a day over 95M documents, at sub-second p95.",
-        "Led a 54M-document migration from MongoDB to OpenSearch — ~10s p85 down to sub-second p95, and ~$130k/yr off the infra bill.",
-        "Designed a fair-share crawl scheduler: a 2,000-URL peak budget per mode, with a 50-slot floor and a 40% ceiling per tenant.",
-        "Streamed 200 MB CSVs through signed URLs into DuckDB and Parquet, so table processing never holds the file in memory.",
+        "Set the per-knowledge-base limits for every source type, sized to what ingest and retrieval can serve.",
+        "Architected the retrieval path: ~1M calls a day over tens of millions of documents, at sub-second p95.",
+        "Led a live migration of tens of millions of documents from a document database to a search engine — an order of magnitude faster, to sub-second p95, at a lower infra run rate.",
+        "Designed a fair-share crawl scheduler: a per-tenant floor so small accounts always progress, and a ceiling so no tenant dominates.",
+        "Streamed large CSVs through signed URLs into DuckDB and Parquet, so table processing never holds the file in memory.",
         "Standardised logging across the service and tuned horizontal pod autoscaling to cut resource use at the same throughput.",
         "Own the full cycle — discovery, design, build, ship, maintain — and mentor an SDE 2 on the pod."
       ],
@@ -380,7 +375,7 @@
     }
   ],
   "seo": {
-    "description": "Lead AI Engineer in Pune. I build the platform layer under AI products — agent orchestration, and knowledge base retrieval at 1M calls a day over 95M documents.",
+    "description": "Lead AI Engineer in Pune. I build the platform layer under AI products — agent orchestration, and knowledge base retrieval at ~1M calls a day over tens of millions of documents.",
     "keywords": [
       "AI platform engineer",
       "agent orchestration",
