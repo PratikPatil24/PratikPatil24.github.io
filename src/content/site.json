@@ -47,7 +47,7 @@
       "label": "Retrieval latency",
       "value": "<1s",
       "unit": "p95",
-      "note": "About an order of magnitude faster after the move to a search engine"
+      "note": "10×+ faster after the move to a search engine"
     },
     {
       "label": "Documents indexed",
@@ -70,9 +70,10 @@
       "note": "At Turtlemint, across WhatsApp, an embeddable SDK and Zendesk"
     },
     {
-      "label": "KB source types",
-      "value": "4",
-      "note": "FAQs, websites, tables and files, normalised into one retrieval model"
+      "label": "Infra cost removed",
+      "value": "$100k+",
+      "unit": "/yr",
+      "note": "From one migration, against the previous run rate"
     }
   ],
   "principles": [
@@ -116,7 +117,7 @@
         "Built the Knowledge Base as a service — FAQs, websites, tables and files, seven ingest modes, normalised into one retrieval model.",
         "Set the per-knowledge-base limits for every source type, sized to what ingest and retrieval can serve.",
         "Architected the retrieval path: ~1M calls a day over tens of millions of documents, at sub-second p95.",
-        "Led a live migration of tens of millions of documents from a document database to a search engine — an order of magnitude faster, to sub-second p95, at a lower infra run rate.",
+        "Led a live migration of tens of millions of documents from a document database to a search engine — 10×+ faster, to sub-second p95, and $100k+/yr off the infra bill.",
         "Designed a fair-share crawl scheduler: a per-tenant floor so small accounts always progress, and a ceiling so no tenant dominates.",
         "Streamed large CSVs through signed URLs into DuckDB and Parquet, so table processing never holds the file in memory.",
         "Standardised logging across the service and tuned horizontal pod autoscaling to cut resource use at the same throughput.",

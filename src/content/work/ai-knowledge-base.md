@@ -21,7 +21,7 @@ metrics:
   - label: "Retrieval latency"
     value: "<1s"
     unit: "p95"
-    note: "About an order of magnitude faster after the move to a search engine"
+    note: "10×+ faster after the move to a search engine"
   - label: "Source types"
     value: "4"
     note: "FAQs, websites, tables and files — seven ingest modes between them"
@@ -120,8 +120,7 @@ database, mediocre at being a search engine.
   still serving customer conversations throughout.
 - **Cut over per tenant**, so the blast radius of any problem was one account
   rather than the platform.
-- **An order of magnitude faster**, to sub-second p95 — at a **lower** run rate,
-  not a higher one.
+- **10×+ faster**, to sub-second p95 — and **$100k+ a year** off the run rate.
 
 > Almost nothing gets fast by being rewritten. It gets fast by moving data to a
 > store designed for how you actually read it.
@@ -167,7 +166,7 @@ stop updating.
 | Retrieval calls served | — | **~1M/day** |
 | Crawl throughput | best effort | **hundreds of thousands/day**, fair-shared |
 | Large CSVs | in-memory ceiling | **streamed** |
-| Infra run rate | baseline | **lower** |
+| Infra run rate | baseline | **$100k+ a year lower** |
 | Source types | — | **FAQs, websites, tables, files** |
 
 Beyond the numbers: **voice bots got a retrieval path fast enough for a live
