@@ -31,7 +31,7 @@ const url = z.url("Must be a full URL including https://");
 export const metricSchema = z.object({
   /** Short label, rendered uppercase. Keep it under ~24 characters. */
   label: z.string().min(1).max(28),
-  /** The headline figure, e.g. "95M" or "0.5s". */
+  /** The headline figure, e.g. "10M+" or "<1s". */
   value: z.string().min(1).max(12),
   /** Optional unit or qualifier rendered small beside the value. */
   unit: z.string().max(16).optional(),

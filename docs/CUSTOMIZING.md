@@ -68,12 +68,12 @@ somewhere real.
 
 ```json
 "headlineMetrics": [
-  { "label": "Documents indexed", "value": "95M", "accent": true, "note": "…" },
+  { "label": "Documents indexed", "value": "40M", "accent": true, "note": "…" },
   {
     "label": "Retrieval latency",
-    "value": "0.5s",
+    "value": "0.2s",
     "unit": "p95",
-    "delta": { "from": "10s", "to": "0.5s" }
+    "delta": { "from": "2s", "to": "0.2s" }
   }
 ]
 ```
@@ -172,7 +172,7 @@ featured: true        # false → compact row under "Earlier"
 tags: [Retrieval, OpenSearch]
 metrics:
   - label: "Documents indexed"
-    value: "95M"
+    value: "40M"
 ---
 
 ## The problem
